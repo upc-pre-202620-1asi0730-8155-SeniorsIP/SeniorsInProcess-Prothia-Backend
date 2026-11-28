@@ -1,5 +1,9 @@
-using Prothia.API.Iam.Domain.Model.ValueObjects;
+﻿using Prothia.API.Shared.Domain.Model.Entities;
 
 namespace Prothia.API.Iam.Domain.Model.Aggregates;
 
-public sealed record UserAudit(UserId UserId, string Action, DateTimeOffset OccurredAt);
+public partial class User : IAuditableEntity
+{
+    public DateTimeOffset? CreatedAt { get; set; }
+    public DateTimeOffset? UpdatedAt { get; set; }
+}

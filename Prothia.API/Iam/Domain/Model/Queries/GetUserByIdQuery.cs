@@ -1,3 +1,5 @@
+﻿using Prothia.API.Iam.Domain.Model.ValueObjects;
+
 namespace Prothia.API.Iam.Domain.Model.Queries;
 
-public sealed record GetUserByIdQuery(int Id);
+public record GetUserByIdQuery(UserId Id);

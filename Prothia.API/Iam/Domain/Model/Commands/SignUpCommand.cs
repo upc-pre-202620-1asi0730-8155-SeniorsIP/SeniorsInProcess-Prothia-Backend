@@ -1,3 +1,8 @@
-namespace Prothia.API.Iam.Domain.Model.Commands;
+﻿namespace Prothia.API.Iam.Domain.Model.Commands;
 
-public sealed record SignUpCommand(string Username, string Password, string Role);
+public record SignUpCommand(
+    string Username,
+    string Password,
+    string FullName,
+    string Email,
+    string? Role = null);

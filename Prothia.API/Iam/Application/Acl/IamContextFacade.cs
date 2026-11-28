@@ -1,46 +1,29 @@
-using Prothia.API.Iam.Application.CommandServices;
-using Prothia.API.Iam.Application.QueryServices;
-using Prothia.API.Iam.Application.Model;
+﻿using Prothia.API.Iam.Application.QueryServices;
 using Prothia.API.Iam.Domain.Model.Queries;
+using Prothia.API.Iam.Domain.Model.ValueObjects;
 using Prothia.API.Iam.Interfaces.Acl;
-using Prothia.API.Shared.Application.Model;
 
 namespace Prothia.API.Iam.Application.Acl;
 
-public sealed class IamContextFacade(
-    IUserQueryService userQueryService,
-    IUserCommandService userCommandService) : IIamContextFacade
+public class IamContextFacade(IUserQueryService userQueryService) : IIamContextFacade
 {
-    public async Task<IamUserIdentity?> GetUserByIdAsync(int id, CancellationToken cancellationToken = default)
-    {
-        var user = await userQueryService.Handle(new GetUserByIdQuery(id), cancellationToken);
-        return user is null ? null : new IamUserIdentity(user.Id.Value, user.Username, user.Role);
-    }
-
-    public async Task<IamUserIdentity?> GetUserByUsernameAsync(
-        string username,
-        CancellationToken cancellationToken = default)
+    public async Task<int> FetchUserIdByUsernameAsync(string username, CancellationToken cancellationToken = default)
     {
         var user = await userQueryService.Handle(new GetUserByUsernameQuery(username), cancellationToken);
-        return user is null ? null : new IamUserIdentity(user.Id.Value, user.Username, user.Role);
+        return user?.Id.Value ?? 0;
     }
 
-    public async Task<Result<IamUserIdentity>> CreatePatientAccountAsync(
-        int patientId,
-        string username,
-        string password,
-        CancellationToken cancellationToken = default)
+    public async Task<string> FetchUsernameByUserIdAsync(int userId, CancellationToken cancellationToken = default)
     {
-        var result = await userCommandService.CreatePatientAccountAsync(
-            patientId,
-            username,
-            password,
-            cancellationToken);
-        return result.IsSuccess
-            ? Result<IamUserIdentity>.Success(new IamUserIdentity(
-                result.Value!.Id.Value,
-                result.Value.Username,
-                result.Value.Role))
-            : Result<IamUserIdentity>.Failure(result.DomainError);
+        if (userId <= 0) return string.Empty;
+        var user = await userQueryService.Handle(new GetUserByIdQuery(new UserId(userId)), cancellationToken);
+        return user?.Username ?? string.Empty;
+    }
+
+    public async Task<bool> ExistsUserByIdAsync(int userId, CancellationToken cancellationToken = default)
+    {
+        if (userId <= 0) return false;
+        var user = await userQueryService.Handle(new GetUserByIdQuery(new UserId(userId)), cancellationToken);
+        return user is not null;
     }
 }

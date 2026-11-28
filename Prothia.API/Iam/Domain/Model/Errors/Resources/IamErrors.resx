@@ -1,3 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>The specified user was not found.</value>
+  </data>
+  <data name="UsernameAlreadyTaken" xml:space="preserve">
+    <value>This username is already taken.</value>
+  </data>
+  <data name="EmailAlreadyTaken" xml:space="preserve">
+    <value>This email address is already registered.</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Invalid username or password.</value>
+  </data>
+  <data name="InactiveUser" xml:space="preserve">
+    <value>This user account is inactive.</value>
+  </data>
+  <data name="PrivilegeEscalationForbidden" xml:space="preserve">
+    <value>You are not allowed to register or assign the requested role.</value>
+  </data>
+  <data name="PatientNotFound" xml:space="preserve">
+    <value>The specified patient record was not found.</value>
+  </data>
+  <data name="InvalidUserData" xml:space="preserve">
+    <value>Invalid user data provided.</value>
+  </data>
 </root>

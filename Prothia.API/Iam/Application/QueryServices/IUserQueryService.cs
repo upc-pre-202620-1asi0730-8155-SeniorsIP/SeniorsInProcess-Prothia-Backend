@@ -1,4 +1,4 @@
-using Prothia.API.Iam.Domain.Model.Aggregates;
+﻿using Prothia.API.Iam.Domain.Model.Aggregates;
 using Prothia.API.Iam.Domain.Model.Queries;
 
 namespace Prothia.API.Iam.Application.QueryServices;

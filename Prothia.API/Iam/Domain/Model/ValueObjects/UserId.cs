@@ -1,4 +1,4 @@
-using Prothia.API.Shared.Domain.Model.ValueObjects;
+﻿using Prothia.API.Shared.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Iam.Domain.Model.ValueObjects;
 

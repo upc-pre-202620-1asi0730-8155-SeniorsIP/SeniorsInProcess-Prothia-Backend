@@ -1,40 +1,87 @@
-using Prothia.API.Iam.Domain.Model.Events;
+﻿using System.Text.Json.Serialization;
 using Prothia.API.Iam.Domain.Model.ValueObjects;
 using Prothia.API.Shared.Domain.Model.Aggregates.Internal;
-using Prothia.API.Shared.Domain.Model.Entities;
 
 namespace Prothia.API.Iam.Domain.Model.Aggregates;
 
-public sealed class User : AggregateRoot, IAuditableEntity
+public partial class User : AggregateRoot
 {
-    public const int UsernameMaxLength = 50;
-    public const int PasswordHashMaxLength = 100;
-    public const int RoleMaxLength = 30;
     public UserId Id { get; private set; }
-    public string Username { get; private set; } = string.Empty;
-    public string PasswordHash { get; private set; } = string.Empty;
-    public string Role { get; private set; } = string.Empty;
-    public int? PatientId { get; private set; }
-    public DateTimeOffset? CreatedAt { get; set; }
-    public DateTimeOffset? UpdatedAt { get; set; }
 
-    private User()
+    public string Username { get; private set; }
+
+    public string NormalizedUsername { get; private set; }
+
+    public string FullName { get; private set; }
+
+    public string Email { get; private set; }
+
+    [JsonIgnore]
+    public string PasswordHash { get; private set; }
+
+    public ERole Role { get; private set; }
+
+    public int? PatientId { get; private set; }
+
+    public int? CreatedByUserId { get; private set; }
+
+    public bool IsActive { get; private set; } = true;
+
+    protected User()
     {
+        Username = string.Empty;
+        NormalizedUsername = string.Empty;
+        FullName = string.Empty;
+        Email = string.Empty;
+        PasswordHash = string.Empty;
+        IsActive = true;
     }
 
-    public User(string username, string passwordHash, ERole role, int? patientId = null)
+    public User(
+        string username,
+        string fullName,
+        string email,
+        string passwordHash,
+        ERole role,
+        int? patientId = null,
+        int? createdByUserId = null)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(username);
-        ArgumentException.ThrowIfNullOrWhiteSpace(passwordHash);
-        if (!Enum.IsDefined(role))
-            throw new ArgumentOutOfRangeException(nameof(role));
-        if ((role == ERole.Patient) != patientId.HasValue)
-            throw new ArgumentException("Only a patient account must have a linked patient ID.", nameof(patientId));
+        var trimmedUsername = username.Trim();
+        var trimmedFullName = fullName.Trim();
+        var normalizedEmail = email.Trim().ToLowerInvariant();
 
-        Username = username.Trim().ToLowerInvariant();
+        Username = trimmedUsername;
+        NormalizedUsername = trimmedUsername.ToLowerInvariant();
+        FullName = trimmedFullName;
+        Email = normalizedEmail;
         PasswordHash = passwordHash;
-        Role = role.ToString();
-        PatientId = patientId;
-        AddDomainEvent(new UserRegisteredEvent(Username));
+        Role = role;
+        PatientId = role == ERole.Patient ? patientId : null;
+        CreatedByUserId = role is ERole.Patient or ERole.Technician ? createdByUserId : null;
+        IsActive = true;
+    }
+
+    public User UpdatePasswordHash(string passwordHash)
+    {
+        PasswordHash = passwordHash;
+        return this;
+    }
+
+    public User UpdateFullName(string fullName)
+    {
+        FullName = fullName.Trim();
+        return this;
+    }
+
+    public User Activate()
+    {
+        IsActive = true;
+        return this;
+    }
+
+    public User Deactivate()
+    {
+        IsActive = false;
+        return this;
     }
 }
