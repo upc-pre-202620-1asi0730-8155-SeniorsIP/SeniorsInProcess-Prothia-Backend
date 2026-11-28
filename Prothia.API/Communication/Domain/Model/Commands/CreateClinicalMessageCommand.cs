@@ -12,4 +12,6 @@ public record CreateClinicalMessageCommand(
     MessageText Text,
     string Timestamp,
     bool IsSystem,
-    MessageDeliveryStatus Status);
+    MessageDeliveryStatus Status,
+    int? PatientId = null,
+    int? ClinicalProfessionalId = null);
