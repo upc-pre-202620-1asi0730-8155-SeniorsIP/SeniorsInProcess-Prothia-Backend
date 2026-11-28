@@ -1,5 +1,8 @@
 namespace Prothia.API.Patients.Domain.Model.ValueObjects;
 
+/// <summary>
+///   Represents the level of prosthetic knee functionality for a patient.
+/// </summary>
 public enum EKLevel
 {
     K1,

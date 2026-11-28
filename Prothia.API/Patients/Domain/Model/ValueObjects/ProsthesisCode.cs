@@ -1,5 +1,8 @@
 namespace Prothia.API.Patients.Domain.Model.ValueObjects;
 
+/// <summary>
+///  Represents a unique code for a prosthesis, ensuring it adheres to specific validation rules.
+/// </summary>
 public sealed record ProsthesisCode
 {
     public const int MaxLength = 50;

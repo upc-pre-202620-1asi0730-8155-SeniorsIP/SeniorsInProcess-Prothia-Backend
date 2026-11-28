@@ -4,6 +4,9 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Patients.Domain.Repositories;
 
+/// <summary>
+///  Defines the contract for a repository that manages patient entities, providing methods for retrieving and checking the existence of patients based on their unique identifiers.
+/// </summary>
 public interface IPatientRepository : IBaseRepository<Patient>
 {
     Task<Patient?> FindByDniAsync(Dni dni, CancellationToken cancellationToken = default);

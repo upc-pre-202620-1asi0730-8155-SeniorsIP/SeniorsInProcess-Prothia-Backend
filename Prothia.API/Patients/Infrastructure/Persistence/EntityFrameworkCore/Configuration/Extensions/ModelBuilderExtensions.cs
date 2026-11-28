@@ -5,6 +5,9 @@ using Prothia.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configur
 
 namespace Prothia.API.Patients.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 
+/// <summary>
+///  Provides extension methods for configuring the Patient entity in the Entity Framework Core model builder.
+/// </summary>
 public static class ModelBuilderExtensions
 {
     public static void ApplyPatientsConfiguration(this ModelBuilder builder)
@@ -45,7 +48,11 @@ public static class ModelBuilderExtensions
             .HasConversion<string>()
             .HasMaxLength(20)
             .IsRequired();
-        
+        builder.Entity<Patient>()
+            .Property(p => p.ClinicalProfessionalId)
+            .IsRequired(false);
+
         builder.Entity<Patient>().HasIndex(p => p.Dni).IsUnique();
+        builder.Entity<Patient>().HasIndex(p => p.ClinicalProfessionalId);
     }
 }
