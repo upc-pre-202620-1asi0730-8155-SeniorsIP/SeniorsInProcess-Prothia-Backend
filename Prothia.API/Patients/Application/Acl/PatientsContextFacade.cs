@@ -4,6 +4,10 @@ using Prothia.API.Patients.Interfaces.ACL;
 
 namespace Prothia.API.Patients.Application.Acl;
 
+/// <summary>
+///  Provides a facade for accessing patient-related data and operations, encapsulating the underlying query service to simplify interactions with patient information.
+/// </summary>
+/// <param name="patientQueryService"></param>
 public class PatientsContextFacade(IPatientQueryService patientQueryService) : IPatientsContextFacade
 {
     public async Task<bool> ExistsPatientByIdAsync(int patientId, CancellationToken cancellationToken = default)

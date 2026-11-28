@@ -8,6 +8,9 @@ using Prothia.API.Shared.Resources.Errors;
 
 namespace Prothia.API.Patients.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to assemble action results for patient-related operations, converting domain results and errors into appropriate HTTP responses for RESTful API endpoints. This class helps in standardizing the response format and status codes based on the outcome of patient commands and queries.
+/// </summary>
 public class PatientsActionResultAssembler
 {
     
