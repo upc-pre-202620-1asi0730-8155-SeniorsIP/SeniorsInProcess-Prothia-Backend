@@ -10,15 +10,23 @@ namespace Prothia.API.Communication.Interfaces.Rest.Transform;
 /// </summary>
 public static class CreateClinicalMessageCommandFromResourceAssembler
 {
-    public static CreateClinicalMessageCommand ToCommandFromResource(CreateClinicalMessageResource resource) =>
+    public static CreateClinicalMessageCommand ToCommandFromResource(
+        CreateClinicalMessageResource resource,
+        MessageSender derivedSender,
+        string derivedSenderName,
+        string derivedSenderRole,
+        int? patientId = null,
+        int? clinicalProfessionalId = null) =>
         new(
-            EnumConversions.Parse<MessageSender>(resource.Sender, nameof(resource.Sender)),
-            resource.SenderName,
-            resource.SenderRole,
+            derivedSender,
+            derivedSenderName,
+            derivedSenderRole,
             new MessageText(resource.Text),
             resource.Timestamp ?? DateTimeOffset.UtcNow.ToString("HH:mm"),
-            resource.IsSystem,
+            false,
             string.IsNullOrWhiteSpace(resource.Status)
                 ? MessageDeliveryStatus.Sent
-                : EnumConversions.Parse<MessageDeliveryStatus>(resource.Status, nameof(resource.Status)));
+                : EnumConversions.Parse<MessageDeliveryStatus>(resource.Status, nameof(resource.Status)),
+            patientId,
+            clinicalProfessionalId);
 }

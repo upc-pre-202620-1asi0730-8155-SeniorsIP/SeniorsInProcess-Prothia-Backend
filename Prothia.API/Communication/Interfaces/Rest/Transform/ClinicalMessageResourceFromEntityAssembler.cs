@@ -17,5 +17,6 @@ public static class ClinicalMessageResourceFromEntityAssembler
             entity.Text.Value,
             entity.Timestamp,
             entity.IsSystem,
-            entity.Status.ToString().ToLowerInvariant());
+            entity.Status.ToString().ToLowerInvariant(),
+            entity.PatientId);
 }
