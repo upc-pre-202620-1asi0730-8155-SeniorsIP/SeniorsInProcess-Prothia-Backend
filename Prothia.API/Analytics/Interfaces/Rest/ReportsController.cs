@@ -33,8 +33,8 @@ public class ReportsController(
 
     [HttpPost]
     [Authorize(Roles = nameof(ERole.ClinicalProfessional))]
-    [EndpointSummary("Generate Clinical Reports")]
-    [EndpointDescription("Issue a new clinical biomechanical report for a patient.")]
+    [EndpointSummary("Generate a clinical biomechanical report")]
+    [EndpointDescription("Issues a formal clinical evaluation report for a patient, including evaluation period, biomechanical indicators, clinical summary, medical recommendation, and therapist registry metadata. Authorized role: ClinicalProfessional.")]
     [ProducesResponseType(typeof(ClinicalReportResource), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -74,8 +74,8 @@ public class ReportsController(
 
     [HttpGet]
     [Authorize(Roles = $"{nameof(ERole.ClinicalProfessional)},{nameof(ERole.Patient)}")]
-    [EndpointSummary("Get Clinical Reports")]
-    [EndpointDescription("Get clinical reports optionally filtered by patientId.")]
+    [EndpointSummary("Get all clinical biomechanical reports")]
+    [EndpointDescription("Retrieves issued clinical biomechanical reports scoped to the authenticated clinic or patient, optionally filtered by patientId. Authorized roles: ClinicalProfessional, Patient.")]
     [ProducesResponseType(typeof(IEnumerable<ClinicalReportResource>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -142,8 +142,8 @@ public class ReportsController(
 
     [HttpGet("{id:int}")]
     [Authorize(Roles = $"{nameof(ERole.ClinicalProfessional)},{nameof(ERole.Patient)}")]
-    [EndpointSummary("Get Clinical Reports by Id")]
-    [EndpointDescription("Get a clinical report by its unique identifier.")]
+    [EndpointSummary("Get a clinical biomechanical report by ID")]
+    [EndpointDescription("Retrieves a specific clinical evaluation report and its indicator breakdown by unique identifier. Authorized roles: ClinicalProfessional, Patient.")]
     [ProducesResponseType(typeof(ClinicalReportResource), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
