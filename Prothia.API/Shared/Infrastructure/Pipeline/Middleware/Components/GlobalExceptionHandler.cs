@@ -19,11 +19,55 @@ public class GlobalExceptionHandler(
     IStringLocalizer<CommonMessages> commonLocalizer)
     : IExceptionHandler
 {
+    /// <summary>
+    ///     Maps unhandled exceptions to Problem Details responses:
+    ///     ArgumentException (400), KeyNotFoundException (404), OperationCanceledException (409), and all others (500).
+    /// </summary>
     public async ValueTask<bool> TryHandleAsync(
         HttpContext httpContext,
         Exception exception,
         CancellationToken cancellationToken)
     {
+        if (exception is ArgumentException argEx)
+        {
+            logger.LogWarning(argEx, "Invalid request argument: {Message}", argEx.Message);
+            var badRequestProblem = new ProblemDetails
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Bad Request",
+                Detail = argEx.Message,
+                Instance = httpContext.Request.Path
+            };
+
+            httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+            return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
+            {
+                HttpContext = httpContext,
+                ProblemDetails = badRequestProblem,
+                Exception = exception
+            });
+        }
+
+        if (exception is KeyNotFoundException notFoundEx)
+        {
+            logger.LogWarning(notFoundEx, "Resource not found: {Message}", notFoundEx.Message);
+            var notFoundProblem = new ProblemDetails
+            {
+                Status = StatusCodes.Status404NotFound,
+                Title = "Not Found",
+                Detail = notFoundEx.Message,
+                Instance = httpContext.Request.Path
+            };
+
+            httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+            return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
+            {
+                HttpContext = httpContext,
+                ProblemDetails = notFoundProblem,
+                Exception = exception
+            });
+        }
+
         if (exception is OperationCanceledException opEx)
         {
             logger.LogWarning(opEx, "Request was cancelled: {Message}", opEx.Message);

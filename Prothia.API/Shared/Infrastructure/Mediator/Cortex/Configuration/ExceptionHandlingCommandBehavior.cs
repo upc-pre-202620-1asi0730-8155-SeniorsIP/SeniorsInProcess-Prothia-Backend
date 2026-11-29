@@ -10,6 +10,7 @@ public class ExceptionHandlingCommandBehavior<TCommand>(
     ILogger<ExceptionHandlingCommandBehavior<TCommand>> logger)
     : ICommandPipelineBehavior<TCommand> where TCommand : ICommand
 {
+    /// <summary>Executes the next pipeline delegate and logs cancellation, database, or unexpected exceptions before rethrowing.</summary>
     public async Task Handle(
         TCommand command,
         CommandHandlerDelegate next,

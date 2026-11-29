@@ -1,4 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Linq.Expressions;
+using System.Reflection;
+using System.Runtime.ExceptionServices;
+using Microsoft.EntityFrameworkCore;
 using Prothia.API.Shared.Domain.Repositories;
 using Prothia.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
 
@@ -35,14 +38,45 @@ public class BaseRepository<TEntity> : IBaseRepository<TEntity> where TEntity : 
     private object ToKeyValue(int id)
     {
         var keyType = Context.Model.FindEntityType(typeof(TEntity))!.FindPrimaryKey()!.Properties[0].ClrType;
-        return keyType == typeof(int) ? id : Activator.CreateInstance(keyType, id)!;
+        if (keyType == typeof(int))
+            return id;
+
+        try
+        {
+            return Activator.CreateInstance(keyType, id)!;
+        }
+        catch (TargetInvocationException ex) when (ex.InnerException is not null)
+        {
+            // Re-throw the original domain validation exception (e.g., ArgumentOutOfRangeException) without the reflection wrapper.
+            ExceptionDispatchInfo.Capture(ex.InnerException).Throw();
+            throw;
+        }
     }
 
+    /// <inheritdoc />
     public virtual async Task<TEntity?> FindByIdAsNoTrackingAsync(int id, CancellationToken cancellationToken = default)
     {
+        var keyProperty = Context.Model.FindEntityType(typeof(TEntity))!.FindPrimaryKey()!.Properties[0];
+        var keyValue = ToKeyValue(id);
+
+        if (keyProperty.ClrType == typeof(int))
+        {
+            return await Context.Set<TEntity>()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(e => EF.Property<int>(e, keyProperty.Name) == (int)keyValue, cancellationToken);
+        }
+
+        // Build an expression tree (e => e.<Key> == keyValue) so EF Core can translate strongly-typed ID value converters to SQL.
+        var parameter = Expression.Parameter(typeof(TEntity), "e");
+        var property = Expression.Property(parameter, keyProperty.Name);
+        var constant = Expression.Constant(keyValue, keyProperty.ClrType);
+        var predicate = Expression.Lambda<Func<TEntity, bool>>(
+            Expression.Equal(property, constant),
+            parameter);
+
         return await Context.Set<TEntity>()
             .AsNoTracking()
-            .FirstOrDefaultAsync(e => EF.Property<int>(e, "Id") == id, cancellationToken);
+            .FirstOrDefaultAsync(predicate, cancellationToken);
     }
 
     public void Update(TEntity entity)

@@ -11,6 +11,7 @@ public class TransactionCommandBehavior<TCommand>(
     ILogger<TransactionCommandBehavior<TCommand>> logger)
     : ICommandPipelineBehavior<TCommand> where TCommand : ICommand
 {
+    /// <summary>Executes the command handler and commits the unit of work if it completes without throwing.</summary>
     public async Task Handle(
         TCommand command,
         CommandHandlerDelegate next,

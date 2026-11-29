@@ -20,6 +20,7 @@ public class GlobalExceptionHandlerMiddleware(
     private readonly IStringLocalizer<CommonMessages> _commonLocalizer = commonLocalizer;
     private readonly IStringLocalizer<ErrorMessages> _errorLocalizer = errorLocalizer;
 
+    /// <summary>Invokes the next middleware and converts unhandled exceptions into JSON Problem Details responses.</summary>
     public async Task InvokeAsync(HttpContext context)
     {
         try
