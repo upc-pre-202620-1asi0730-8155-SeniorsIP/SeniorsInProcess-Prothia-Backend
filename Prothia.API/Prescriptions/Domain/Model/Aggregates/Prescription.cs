@@ -28,11 +28,13 @@ public partial class Prescription : AggregateRoot
     public int FrequencyPerWeek { get; private set; }
     public IReadOnlyList<PrescribedExercise> Exercises => _exercises.AsReadOnly();
 
+    // Parameterless constructor required by EF Core materialization.
     protected Prescription()
     {
         PhaseName = null!;
     }
 
+    /// <summary>Creates a new prescription plan, validates its invariants, and raises <see cref="PrescriptionCreatedEvent" />.</summary>
     public Prescription(CreatePrescriptionCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
@@ -44,6 +46,7 @@ public partial class Prescription : AggregateRoot
         AddDomainEvent(new PrescriptionCreatedEvent(Id, PatientId, PhaseNumber, PhaseName.Value));
     }
 
+    /// <summary>Replaces the prescription's phase parameters and prescribed exercise list.</summary>
     public void UpdatePlan(
         int phaseNumber,
         PhaseName phaseName,
@@ -78,6 +81,7 @@ public partial class Prescription : AggregateRoot
         DurationWeeks = durationWeeks;
         FrequencyPerWeek = frequencyPerWeek;
 
+        // Replace the full set of child exercises to match the submitted plan snapshot.
         _exercises.Clear();
         foreach (var item in exercises)
         {

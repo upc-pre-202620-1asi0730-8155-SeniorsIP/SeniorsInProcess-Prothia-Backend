@@ -16,18 +16,21 @@ public partial class Exercise : AggregateRoot
     public ExerciseName Name { get; private set; }
     public IReadOnlyList<string> Focus { get; private set; }
 
+    // Parameterless constructor required by EF Core materialization.
     protected Exercise()
     {
         Name = null!;
         Focus = [];
     }
 
+    /// <summary>Creates a new exercise and normalizes/validates its focus tags.</summary>
     public Exercise(CreateExerciseCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
         if (command.Focus is null)
             throw new ArgumentException("Focus cannot be null.", nameof(command));
 
+        // Trim whitespace, drop blanks, and deduplicate focus tags case-insensitively.
         var cleanedFocus = command.Focus
             .Where(tag => !string.IsNullOrWhiteSpace(tag))
             .Select(tag => tag.Trim())
