@@ -1,4 +1,6 @@
-﻿namespace Prothia.API.Shared.Infrastructure.Interfaces.AspNetCore.Configuration.Extensions;
+﻿using System.Globalization;
+
+namespace Prothia.API.Shared.Infrastructure.Interfaces.AspNetCore.Configuration.Extensions;
 
 /// <summary>
 ///     Shared helper for converting between domain enumerations and API string representations.
@@ -7,18 +9,37 @@ public static class EnumConversions
 {
     /// <summary>
     ///     Parses a string value into a domain enum value (case-insensitive, ignoring hyphens and underscores).
+    ///     Numeric values are rejected so clients cannot depend on underlying integer values.
     /// </summary>
     public static TEnum Parse<TEnum>(string? value, string paramName) where TEnum : struct, Enum
     {
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException($"{paramName} cannot be null or whitespace.", paramName);
 
-        var normalized = value.Trim().Replace("-", string.Empty).Replace("_", string.Empty);
+        var trimmed = value.Trim();
+        // Reject numeric strings and comma-separated flag lists so Enum.TryParse only accepts named values.
+        if (char.IsDigit(trimmed[0]) ||
+            trimmed[0] == '-' ||
+            trimmed[0] == '+' ||
+            trimmed.Contains(',') ||
+            int.TryParse(trimmed, NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+        {
+            throw new ArgumentException($"Invalid {paramName} value '{value}'.", paramName);
+        }
 
-        if (Enum.TryParse<TEnum>(normalized, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed))
-            return parsed;
+        // Strip separators so kebab-case and snake_case inputs match PascalCase enum names.
+        var normalized = trimmed.Replace("-", string.Empty).Replace("_", string.Empty);
 
-        throw new ArgumentException($"Invalid {paramName} value '{value}'.", paramName);
+        if (string.IsNullOrEmpty(normalized) ||
+            char.IsDigit(normalized[0]) ||
+            int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out _) ||
+            !Enum.TryParse<TEnum>(normalized, ignoreCase: true, out var parsed) ||
+            !Enum.IsDefined(parsed))
+        {
+            throw new ArgumentException($"Invalid {paramName} value '{value}'.", paramName);
+        }
+
+        return parsed;
     }
 
     /// <summary>

@@ -3,8 +3,12 @@ using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
 namespace Prothia.API.Shared.Interfaces.Asp.Configuration;
 
+/// <summary>
+///     MVC controller convention that replaces the <c>[controller]</c> route token with the kebab-case controller name.
+/// </summary>
 public class KebabCaseRouteNamingConvention : IControllerModelConvention
 {
+    /// <summary>Rewrites attribute route templates on the controller and all of its actions to kebab-case.</summary>
     public void Apply(ControllerModel controller)
     {
         foreach (var selector in controller.Selectors)

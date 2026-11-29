@@ -1,5 +1,8 @@
 ﻿namespace Prothia.API.Shared.Domain.Model.Errors;
 
+/// <summary>
+///     Categorizes domain errors so upper layers can map them to appropriate HTTP status codes.
+/// </summary>
 public enum EErrorType
 {
     Failure = 0,
@@ -22,6 +25,7 @@ public record Error(string Code, string Message, EErrorType Type = EErrorType.Fa
     public static readonly Error None = new(string.Empty, string.Empty, EErrorType.Failure);
     public static readonly Error NullValue = new("Error.NullValue", "The specified result value is null.", EErrorType.Failure);
 
+    // Factory helpers for each error category.
     public static Error NotFound(string code, string message) => new(code, message, EErrorType.NotFound);
     public static Error Conflict(string code, string message) => new(code, message, EErrorType.Conflict);
     public static Error Validation(string code, string message) => new(code, message, EErrorType.Validation);

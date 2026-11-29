@@ -2,6 +2,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Prothia.API.Shared.Application.Extensions;
 
+/// <summary>
+///     Extension methods for inspecting <see cref="DbUpdateException" /> instances.
+/// </summary>
 public static class DbUpdateExceptionExtensions
 {
     /// <summary>
@@ -11,6 +14,7 @@ public static class DbUpdateExceptionExtensions
     /// <returns>True if the exception is due to a MySQL duplicate key error (code 1062), false otherwise.</returns>
     public static bool IsDuplicateKeyViolation(this DbUpdateException exception)
     {
+        // Walk the inner exception chain using reflection to avoid coupling the Application layer to a specific MySQL provider.
         for (Exception? current = exception; current is not null; current = current.InnerException)
         {
             if (!string.Equals(current.GetType().Name, "MySqlException", StringComparison.Ordinal)) continue;
