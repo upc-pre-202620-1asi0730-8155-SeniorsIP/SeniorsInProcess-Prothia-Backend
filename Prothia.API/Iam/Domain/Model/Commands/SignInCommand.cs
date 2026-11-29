@@ -1,3 +1,3 @@
 ﻿namespace Prothia.API.Iam.Domain.Model.Commands;
 
-public record SignInCommand;
+public record SignInCommand(string Username, string Password);

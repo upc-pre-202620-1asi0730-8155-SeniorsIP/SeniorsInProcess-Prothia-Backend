@@ -1,5 +1,8 @@
 namespace Prothia.API.Patients.Domain.Model.ValueObjects;
 
+/// <summary>
+///  Represents a patient's full name, ensuring it adheres to specific validation rules.
+/// </summary>
 public sealed record FullName
 {
     public const int MaxLength = 150;

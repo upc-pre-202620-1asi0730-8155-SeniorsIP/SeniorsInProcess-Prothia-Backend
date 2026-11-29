@@ -3,4 +3,4 @@
 /// <summary>
 ///     Query to retrieve all clinical messages.
 /// </summary>
-public record GetAllClinicalMessagesQuery;
+public record GetAllClinicalMessagesQuery(int? PatientId = null, int? ClinicalProfessionalId = null);

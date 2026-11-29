@@ -1,5 +1,9 @@
 namespace Prothia.API.Patients.Domain.Model.ValueObjects;
 
+/// <summary>
+///     Represents a patient's DNI (Documento Nacional de Identidad) in Peru.
+///  </summary>
+
 public sealed record Dni
 {
     public const int Length = 8;

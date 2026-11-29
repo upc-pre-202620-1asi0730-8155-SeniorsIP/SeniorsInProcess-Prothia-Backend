@@ -11,4 +11,5 @@ public record ClinicalMessageResource(
     string Text,
     string Timestamp,
     bool IsSystem,
-    string Status);
+    string Status,
+    int? PatientId = null);

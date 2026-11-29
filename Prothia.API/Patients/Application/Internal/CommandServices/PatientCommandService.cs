@@ -9,6 +9,11 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Patients.Application.Internal.CommandServices;
 
+/// <summary>
+/// Defines a service that handles patient-related commands, implementing the <see cref="IPatientCommandService"/> interface to provide methods for creating and managing patient entities within the system.
+/// </summary>
+/// <param name="patientRepository"></param>
+/// <param name="unitOfWork"></param>
 public class PatientCommandService(
     IPatientRepository patientRepository,
     IUnitOfWork unitOfWork)

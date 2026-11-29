@@ -1,3 +1,5 @@
-﻿namespace Prothia.API.Iam.Domain.Model.Queries;
+﻿using Prothia.API.Iam.Domain.Model.ValueObjects;
 
-public record GetAllUsersQuery;
+namespace Prothia.API.Iam.Domain.Model.Queries;
+
+public record GetAllUsersQuery(ERole? Role = null, int? ClinicOwnerUserId = null);

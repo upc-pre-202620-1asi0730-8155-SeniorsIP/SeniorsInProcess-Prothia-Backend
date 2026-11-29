@@ -7,6 +7,10 @@ using Prothia.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Reposito
 
 namespace Prothia.API.Patients.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 
+/// <summary>
+///  Represents a repository for managing patient entities, providing methods for retrieving and checking the existence of patients based on their unique identifiers.
+/// </summary>
+/// <param name="context"></param>
 public class PatientRepository(AppDbContext context) : BaseRepository<Patient>(context), IPatientRepository
 {
     public async Task<Patient?> FindByDniAsync(Dni dni, CancellationToken cancellationToken = default)
