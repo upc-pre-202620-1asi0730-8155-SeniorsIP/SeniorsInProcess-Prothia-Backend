@@ -7,5 +7,6 @@ namespace Prothia.API.Prescriptions.Application.Internal.OutboundServices;
 /// </summary>
 public interface IExternalPatientService
 {
+    /// <summary>Returns whether a patient with the specified identifier exists in the Patients context.</summary>
     Task<bool> ExistsPatientByIdAsync(PatientId patientId, CancellationToken cancellationToken = default);
 }

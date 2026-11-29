@@ -12,6 +12,9 @@ using Prothia.API.Shared.Resources.Errors;
 
 namespace Prothia.API.Prescriptions.Interfaces.Rest;
 
+/// <summary>
+///     REST controller exposing endpoints for managing and querying the clinical exercise catalog.
+/// </summary>
 [ApiController]
 [Route("api/v1/[controller]")]
 [Authorize]
@@ -26,6 +29,7 @@ public class ExercisesController(
     private readonly IStringLocalizer<ErrorMessages> _errorLocalizer = errorLocalizer;
     private readonly ProblemDetailsFactory _problemDetailsFactory = problemDetailsFactory;
 
+    /// <summary>Creates a new exercise in the catalog (ClinicalProfessional only).</summary>
     [HttpPost]
     [Authorize(Roles = nameof(ERole.ClinicalProfessional))]
     [EndpointSummary("Create a clinical rehabilitation exercise")]
@@ -51,6 +55,7 @@ public class ExercisesController(
         );
     }
 
+    /// <summary>Returns all exercises available in the clinical catalog.</summary>
     [HttpGet]
     [Authorize(Roles = $"{nameof(ERole.ClinicalProfessional)},{nameof(ERole.Patient)}")]
     [EndpointSummary("Get all exercises in the clinical library")]
@@ -64,6 +69,7 @@ public class ExercisesController(
         return Ok(exercises.Select(ExerciseResourceFromEntityAssembler.ToResourceFromEntity));
     }
 
+    /// <summary>Returns a single exercise by ID, or 400/404 if the ID is invalid or not found.</summary>
     [HttpGet("{id:int}")]
     [Authorize(Roles = $"{nameof(ERole.ClinicalProfessional)},{nameof(ERole.Patient)}")]
     [EndpointSummary("Get an exercise by ID")]

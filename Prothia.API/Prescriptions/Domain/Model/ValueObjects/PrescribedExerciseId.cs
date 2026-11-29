@@ -2,6 +2,9 @@
 
 namespace Prothia.API.Prescriptions.Domain.Model.ValueObjects;
 
+/// <summary>
+///     Strongly-typed identifier for a <see cref="Entities.PrescribedExercise" /> child entity.
+/// </summary>
 public readonly record struct PrescribedExerciseId(int Value) : IEntityId<int>
 {
     public static implicit operator int(PrescribedExerciseId id) => id.Value;

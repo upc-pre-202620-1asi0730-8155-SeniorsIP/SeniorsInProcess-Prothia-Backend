@@ -5,8 +5,12 @@ using Prothia.API.Prescriptions.Domain.Repositories;
 
 namespace Prothia.API.Prescriptions.Application.Internal.QueryServices;
 
+/// <summary>
+///     Handles read-only queries for <see cref="Prescription" /> aggregates.
+/// </summary>
 public class PrescriptionQueryService(IPrescriptionRepository prescriptionRepository) : IPrescriptionQueryService
 {
+    /// <summary>Returns all prescriptions, or only those belonging to a specific patient when <c>query.PatientId</c> is provided.</summary>
     public async Task<IEnumerable<Prescription>> Handle(GetAllPrescriptionsQuery query,
         CancellationToken cancellationToken = default)
     {
@@ -16,6 +20,7 @@ public class PrescriptionQueryService(IPrescriptionRepository prescriptionReposi
         return await prescriptionRepository.ListByPatientIdAsync(query.PatientId.Value, cancellationToken);
     }
 
+    /// <inheritdoc />
     public async Task<Prescription?> Handle(GetPrescriptionByIdQuery query,
         CancellationToken cancellationToken = default)
     {

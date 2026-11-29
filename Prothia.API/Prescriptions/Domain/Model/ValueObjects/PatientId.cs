@@ -2,6 +2,9 @@
 
 namespace Prothia.API.Prescriptions.Domain.Model.ValueObjects;
 
+/// <summary>
+///     Strongly-typed positive identifier referencing a patient from the Patients bounded context.
+/// </summary>
 public readonly record struct PatientId : IEntityId<int>
 {
     public int Value { get; }

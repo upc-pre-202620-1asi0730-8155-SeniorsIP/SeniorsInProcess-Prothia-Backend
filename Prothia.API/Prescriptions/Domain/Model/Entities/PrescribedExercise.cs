@@ -21,11 +21,13 @@ public partial class PrescribedExercise
     public int? Reps { get; private set; }
     public int? RestSeconds { get; private set; }
 
+    // Parameterless constructor required by EF Core materialization.
     protected PrescribedExercise()
     {
         Name = string.Empty;
     }
 
+    /// <summary>Creates a prescribed exercise entry after validating its reference ID, name, and optional dosage bounds.</summary>
     public PrescribedExercise(PrescribedExerciseItem item)
     {
         ArgumentNullException.ThrowIfNull(item);

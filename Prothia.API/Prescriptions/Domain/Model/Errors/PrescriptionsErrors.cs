@@ -2,6 +2,9 @@
 
 namespace Prothia.API.Prescriptions.Domain.Model.Errors;
 
+/// <summary>
+///     Catalog of structured domain <see cref="Error" /> definitions for the Prescriptions bounded context.
+/// </summary>
 public static class PrescriptionsErrors
 {
     public static readonly Error PatientNotFound =
