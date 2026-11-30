@@ -1,6 +1,6 @@
 # Prothia Platform — RESTful API & Backend Engine
 
-[![Release](https://img.shields.io/badge/release-v0.1.8-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.3.0-blue.svg)](CHANGELOG.md)
 [![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)](https://dotnet.microsoft.com/)
 [![C#](https://img.shields.io/badge/C%23-14.0-blue.svg)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![Database](https://img.shields.io/badge/Database-MySQL%208.0-orange.svg)](https://www.mysql.com/)
