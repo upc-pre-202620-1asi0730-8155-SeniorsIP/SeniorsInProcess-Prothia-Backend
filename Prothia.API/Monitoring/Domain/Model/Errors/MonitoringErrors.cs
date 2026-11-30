@@ -2,6 +2,9 @@ using Prothia.API.Shared.Domain.Model.Errors;
 
 namespace Prothia.API.Monitoring.Domain.Model.Errors;
 
+/// <summary>
+/// Contains a collection of predefined error instances related to the monitoring domain, providing standardized error messages for various failure scenarios such as patient not found, alert not found, and invalid monitoring data.
+/// </summary>
 public static class MonitoringErrors
 {
     public static readonly Error PatientNotFound =

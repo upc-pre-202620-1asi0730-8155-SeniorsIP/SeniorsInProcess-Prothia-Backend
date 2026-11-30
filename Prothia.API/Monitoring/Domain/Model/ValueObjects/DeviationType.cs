@@ -1,5 +1,8 @@
 namespace Prothia.API.Monitoring.Domain.Model.ValueObjects;
 
+/// <summary>
+/// Represents the type of deviation in the monitoring domain, with validation for non-null, non-whitespace, and maximum length constraints.
+/// </summary>
 public sealed record DeviationType
 {
     public const int MaxLength = 150;

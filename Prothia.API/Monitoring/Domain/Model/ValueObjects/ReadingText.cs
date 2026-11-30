@@ -1,5 +1,8 @@
 namespace Prothia.API.Monitoring.Domain.Model.ValueObjects;
 
+/// <summary>
+/// Represents a textual reading in the monitoring domain, with validation for non-null, non-whitespace, and maximum length constraints.
+/// </summary>
 public sealed record ReadingText
 {
     public const int MaxLength = 50;
