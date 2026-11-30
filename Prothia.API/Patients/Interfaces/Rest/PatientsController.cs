@@ -1,7 +1,9 @@
 using System.Net.Mime;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
-using Prothia.API.Iam.Infrastructure.Pipeline.Middleware.Attributes;
+using Prothia.API.Iam.Application.Internal.OutboundServices;
+using Prothia.API.Iam.Domain.Model.ValueObjects;
 using Prothia.API.Patients.Application.CommandServices;
 using Prothia.API.Patients.Application.QueryServices;
 using Prothia.API.Patients.Domain.Model.Queries;
@@ -23,6 +25,7 @@ namespace Prothia.API.Patients.Interfaces.Rest;
 /// <param name="problemDetailsFactory"></param>
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize]
 [Produces(MediaTypeNames.Application.Json)]
 [Tags("Available Patients Endpoints.")]
 public class PatientsController(
