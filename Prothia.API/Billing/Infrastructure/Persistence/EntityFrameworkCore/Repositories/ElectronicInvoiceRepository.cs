@@ -7,6 +7,11 @@ using Prothia.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Reposito
 
 namespace Prothia.API.Billing.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 
+/// <summary>
+/// Represents a repository for managing electronic invoices in the billing domain using Entity Framework Core.
+/// </summary>
+/// <param name="context"></param>
+
 public class ElectronicInvoiceRepository(AppDbContext context)
     : BaseRepository<ElectronicInvoice>(context), IElectronicInvoiceRepository
 {

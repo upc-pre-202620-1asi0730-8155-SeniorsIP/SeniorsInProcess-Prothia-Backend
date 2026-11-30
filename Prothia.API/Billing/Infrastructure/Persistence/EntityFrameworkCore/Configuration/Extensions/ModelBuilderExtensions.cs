@@ -5,6 +5,10 @@ using Prothia.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configur
 
 namespace Prothia.API.Billing.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 
+/// <summary>
+/// Provides extension methods for configuring the billing domain entities in the Entity Framework Core model builder.
+/// </summary>
+
 public static class ModelBuilderExtensions
 {
     public static void ApplyBillingConfiguration(this ModelBuilder builder)
