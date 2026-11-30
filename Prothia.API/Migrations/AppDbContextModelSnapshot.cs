@@ -19,49 +19,6 @@ namespace Prothia.API.Migrations
                 .HasAnnotation("ProductVersion", "10.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
-            modelBuilder.Entity("Prothia.API.Iam.Domain.Model.Aggregates.User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("id");
-
-                    b.Property<DateTimeOffset?>("CreatedAt")
-                        .HasColumnType("datetime")
-                        .HasColumnName("created_at");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("password_hash");
-
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("varchar(30)")
-                        .HasColumnName("role");
-
-                    b.Property<DateTimeOffset?>("UpdatedAt")
-                        .HasColumnType("datetime")
-                        .HasColumnName("updated_at");
-
-                    b.Property<string>("Username")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("varchar(50)")
-                        .HasColumnName("username");
-
-                    b.HasKey("Id")
-                        .HasName("p_k_users");
-
-                    b.HasIndex("Username")
-                        .IsUnique()
-                        .HasDatabaseName("i_x_users_username");
-
-                    b.ToTable("users");
-                });
-
             modelBuilder.Entity("Prothia.API.Analytics.Domain.Model.Aggregates.ClinicalReport", b =>
                 {
                     b.Property<int>("Id")
@@ -252,6 +209,10 @@ namespace Prothia.API.Migrations
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("annual_fee");
 
+                    b.Property<int?>("ClinicalProfessionalId")
+                        .HasColumnType("int")
+                        .HasColumnName("clinical_professional_id");
+
                     b.Property<DateTimeOffset?>("CreatedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("created_at");
@@ -306,6 +267,9 @@ namespace Prothia.API.Migrations
                     b.HasKey("Id")
                         .HasName("p_k_clinic_subscriptions");
 
+                    b.HasIndex("ClinicalProfessionalId")
+                        .HasDatabaseName("i_x_clinic_subscriptions_clinical_professional_id");
+
                     b.ToTable("clinic_subscriptions");
                 });
 
@@ -320,6 +284,10 @@ namespace Prothia.API.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("amount");
+
+                    b.Property<int?>("ClinicalProfessionalId")
+                        .HasColumnType("int")
+                        .HasColumnName("clinical_professional_id");
 
                     b.Property<string>("Concept")
                         .IsRequired()
@@ -374,6 +342,9 @@ namespace Prothia.API.Migrations
                     b.HasKey("Id")
                         .HasName("p_k_electronic_invoices");
 
+                    b.HasIndex("ClinicalProfessionalId")
+                        .HasDatabaseName("i_x_electronic_invoices_clinical_professional_id");
+
                     b.HasIndex("InvoiceNumber")
                         .IsUnique()
                         .HasDatabaseName("i_x_electronic_invoices_invoice_number");
@@ -388,6 +359,10 @@ namespace Prothia.API.Migrations
                         .HasColumnType("int")
                         .HasColumnName("id");
 
+                    b.Property<int?>("ClinicalProfessionalId")
+                        .HasColumnType("int")
+                        .HasColumnName("clinical_professional_id");
+
                     b.Property<DateTimeOffset?>("CreatedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("created_at");
@@ -395,6 +370,10 @@ namespace Prothia.API.Migrations
                     b.Property<bool>("IsSystem")
                         .HasColumnType("tinyint(1)")
                         .HasColumnName("is_system");
+
+                    b.Property<int?>("PatientId")
+                        .HasColumnType("int")
+                        .HasColumnName("patient_id");
 
                     b.Property<string>("Sender")
                         .IsRequired()
@@ -438,6 +417,12 @@ namespace Prothia.API.Migrations
 
                     b.HasKey("Id")
                         .HasName("p_k_clinical_messages");
+
+                    b.HasIndex("ClinicalProfessionalId")
+                        .HasDatabaseName("i_x_clinical_messages_clinical_professional_id");
+
+                    b.HasIndex("PatientId")
+                        .HasDatabaseName("i_x_clinical_messages_patient_id");
 
                     b.ToTable("clinical_messages");
                 });
@@ -522,6 +507,91 @@ namespace Prothia.API.Migrations
                         .HasDatabaseName("i_x_clinical_transmissions_patient_id");
 
                     b.ToTable("clinical_transmissions");
+                });
+
+            modelBuilder.Entity("Prothia.API.Iam.Domain.Model.Aggregates.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("CreatedAt")
+                        .HasColumnType("datetime")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("varchar(160)")
+                        .HasColumnName("email");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("varchar(120)")
+                        .HasColumnName("full_name");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("NormalizedUsername")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)")
+                        .HasColumnName("normalized_username");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("password_hash");
+
+                    b.Property<int?>("PatientId")
+                        .HasColumnType("int")
+                        .HasColumnName("patient_id");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)")
+                        .HasColumnName("role");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)")
+                        .HasColumnName("username");
+
+                    b.HasKey("Id")
+                        .HasName("p_k_users");
+
+                    b.HasIndex("CreatedByUserId")
+                        .HasDatabaseName("i_x_users_created_by_user_id");
+
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasDatabaseName("i_x_users_email");
+
+                    b.HasIndex("NormalizedUsername")
+                        .IsUnique()
+                        .HasDatabaseName("i_x_users_normalized_username");
+
+                    b.HasIndex("PatientId")
+                        .HasDatabaseName("i_x_users_patient_id");
+
+                    b.ToTable("users");
                 });
 
             modelBuilder.Entity("Prothia.API.Monitoring.Domain.Model.Aggregates.Alert", b =>
@@ -704,6 +774,10 @@ namespace Prothia.API.Migrations
                         .HasColumnType("int")
                         .HasColumnName("age");
 
+                    b.Property<int?>("ClinicalProfessionalId")
+                        .HasColumnType("int")
+                        .HasColumnName("clinical_professional_id");
+
                     b.Property<DateTimeOffset?>("CreatedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("created_at");
@@ -753,6 +827,9 @@ namespace Prothia.API.Migrations
 
                     b.HasKey("Id")
                         .HasName("p_k_patients");
+
+                    b.HasIndex("ClinicalProfessionalId")
+                        .HasDatabaseName("i_x_patients_clinical_professional_id");
 
                     b.HasIndex("Dni")
                         .IsUnique()
@@ -901,6 +978,10 @@ namespace Prothia.API.Migrations
                         .HasColumnType("int")
                         .HasColumnName("id");
 
+                    b.Property<int?>("ClinicalProfessionalId")
+                        .HasColumnType("int")
+                        .HasColumnName("clinical_professional_id");
+
                     b.Property<DateTimeOffset?>("CreatedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("created_at");
@@ -954,15 +1035,22 @@ namespace Prothia.API.Migrations
                     b.HasKey("Id")
                         .HasName("p_k_maintenance_schedules");
 
+                    b.HasIndex("ClinicalProfessionalId")
+                        .HasDatabaseName("i_x_maintenance_schedules_clinical_professional_id");
+
                     b.ToTable("maintenance_schedules");
                 });
 
-            modelBuilder.Entity("Prothia.API.Workshop.Domain.Model.Aggregates.MechanicalAlert", b =>
+            modelBuilder.Entity("Prothia.API.Workshop.Domain.Model.Aggregates.MechanicalAlerts", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnName("id");
+
+                    b.Property<int?>("ClinicalProfessionalId")
+                        .HasColumnType("int")
+                        .HasColumnName("clinical_professional_id");
 
                     b.Property<string>("Component")
                         .IsRequired()
@@ -1035,6 +1123,9 @@ namespace Prothia.API.Migrations
                     b.HasKey("Id")
                         .HasName("p_k_mechanical_alerts");
 
+                    b.HasIndex("ClinicalProfessionalId")
+                        .HasDatabaseName("i_x_mechanical_alerts_clinical_professional_id");
+
                     b.HasIndex("ProsthesisId", "Status")
                         .HasDatabaseName("i_x_mechanical_alerts_prosthesis_id_status");
 
@@ -1061,6 +1152,10 @@ namespace Prothia.API.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("varchar(150)")
                         .HasColumnName("clinic_name");
+
+                    b.Property<int?>("ClinicalProfessionalId")
+                        .HasColumnType("int")
+                        .HasColumnName("clinical_professional_id");
 
                     b.Property<DateTimeOffset?>("CreatedAt")
                         .HasColumnType("datetime")
@@ -1136,6 +1231,9 @@ namespace Prothia.API.Migrations
 
                     b.HasKey("Id")
                         .HasName("p_k_prostheses");
+
+                    b.HasIndex("ClinicalProfessionalId")
+                        .HasDatabaseName("i_x_prostheses_clinical_professional_id");
 
                     b.HasIndex("SerialNumber")
                         .IsUnique()
