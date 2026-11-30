@@ -7,6 +7,11 @@ using Prothia.API.Workshop.Domain.Repositories;
 
 namespace Prothia.API.Workshop.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 
+/// <summary>
+/// Entity Framework Core repository implementation for managing <see cref="Prosthesis"/> aggregates.
+/// </summary>
+/// <param name="context">The application database context used for persistence operations.</param>
+
 public class ProsthesisRepository(AppDbContext context) : BaseRepository<Prosthesis>(context), IProsthesisRepository
 {
     public async Task<Prosthesis?> FindBySerialNumberAsync(SerialNumber serialNumber,

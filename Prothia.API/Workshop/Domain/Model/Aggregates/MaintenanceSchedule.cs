@@ -4,6 +4,9 @@ using Prothia.API.Workshop.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Workshop.Domain.Model.Aggregates;
 
+/// <summary>
+/// Represents a maintenance schedule for a prosthesis, including details such as the serial number, patient name, scheduled date, intervention type, technician name, status, notes, and associated clinical professional ID. This class is an aggregate root in the domain model and encapsulates the business logic related to maintenance schedules.
+/// </summary>
 
 public partial class MaintenanceSchedule : AggregateRoot
 {
@@ -21,6 +24,7 @@ public partial class MaintenanceSchedule : AggregateRoot
     public string TechnicianName { get; private set; }
     public MaintenanceStatus Status { get; private set; }
     public string Notes { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     protected MaintenanceSchedule()
     {
@@ -54,6 +58,7 @@ public partial class MaintenanceSchedule : AggregateRoot
         TechnicianName = command.TechnicianName.Trim();
         Status = command.Status;
         Notes = (command.Notes ?? string.Empty).Trim();
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
 
     public void Complete(string? notes)

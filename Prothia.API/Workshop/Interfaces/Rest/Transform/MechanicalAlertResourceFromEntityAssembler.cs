@@ -3,6 +3,10 @@ using Prothia.API.Workshop.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Workshop.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides transformation methods to convert a <see cref="MechanicalAlerts"/> aggregate into a <see cref="MechanicalAlertResource"/>.
+/// </summary>
+
 public static class MechanicalAlertResourceFromEntityAssembler
 {
     public static MechanicalAlertResource ToResourceFromEntity(MechanicalAlerts entity) =>

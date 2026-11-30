@@ -8,6 +8,10 @@ using Prothia.API.Workshop.Domain.Model.Aggregates;
 
 namespace Prothia.API.Workshop.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides helper methods to map workshop domain operation results and entities into standardized <see cref="IActionResult"/> HTTP responses.
+/// </summary>
+
 public static class WorkshopActionResultAssembler
 {
     private static int ToStatusCodeFromWorkshopError(WorkshopError error)

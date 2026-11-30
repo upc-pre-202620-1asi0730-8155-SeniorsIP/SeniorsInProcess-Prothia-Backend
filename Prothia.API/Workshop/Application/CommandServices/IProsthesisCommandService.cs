@@ -4,6 +4,10 @@ using Prothia.API.Workshop.Domain.Model.Commands;
 
 namespace Prothia.API.Workshop.Application.CommandServices;
 
+/// <summary>
+/// Interface for handling prosthesis commands, including creation and association of prostheses with patients and clinics.
+/// </summary>
+
 public interface IProsthesisCommandService
 {
     Task<Result<Prosthesis>> Handle(CreateProsthesisCommand command,

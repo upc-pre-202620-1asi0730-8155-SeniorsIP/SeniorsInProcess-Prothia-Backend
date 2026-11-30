@@ -2,6 +2,10 @@
 
 namespace Prothia.API.Workshop.Domain.Model.Errors;
 
+/// <summary>
+/// Contains error definitions related to the Workshop domain, including errors for prosthesis not found, duplicate serial numbers, mechanical alerts not found or already resolved, maintenance schedules not found, and invalid workshop data. These errors are used to provide meaningful feedback and error handling within the Workshop domain of the application.
+/// </summary>
+
 public static class WorkshopErrors
 {
     public static readonly Error ProsthesisNotFound = Error.NotFound(

@@ -4,6 +4,10 @@ using Prothia.API.Workshop.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Workshop.Domain.Model.Aggregates;
 
+/// <summary>
+/// Represents a prosthesis in the workshop domain, including details such as serial number, type, patient name, clinic name, accumulated cycles, cycle limit, last service date, status, battery level, sensor status, K-level, socket type, knee type, foot type, and associated clinical professional ID. This class is an aggregate root in the domain model and encapsulates the business logic related to prostheses.
+/// </summary>
+
 public partial class Prosthesis : AggregateRoot
 {
     public const int TypeMaxLength = 100;
@@ -29,6 +33,7 @@ public partial class Prosthesis : AggregateRoot
     public string SocketType { get; private set; }
     public string KneeType { get; private set; }
     public string FootType { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     protected Prosthesis()
     {
@@ -78,6 +83,7 @@ public partial class Prosthesis : AggregateRoot
         SocketType = (command.SocketType ?? string.Empty).Trim();
         KneeType = (command.KneeType ?? string.Empty).Trim();
         FootType = (command.FootType ?? string.Empty).Trim();
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
 
     public void Associate(string? patientName, string? clinicName)

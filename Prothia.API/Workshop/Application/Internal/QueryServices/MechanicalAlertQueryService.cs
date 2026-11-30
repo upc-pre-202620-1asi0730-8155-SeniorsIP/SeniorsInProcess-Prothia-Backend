@@ -5,6 +5,11 @@ using Prothia.API.Workshop.Domain.Repositories;
 
 namespace Prothia.API.Workshop.Application.Internal.QueryServices;
 
+/// <summary>
+/// Represents the query service for handling mechanical alert queries, including retrieval of all mechanical alerts and retrieval of a specific mechanical alert by its ID. This service interacts with the mechanical alert repository to perform necessary operations.
+/// </summary>
+/// <param name="mechanicalAlertRepository"></param>
+
 public class MechanicalAlertQueryService(IMechanicalAlertRepository mechanicalAlertRepository)
     : IMechanicalAlertQueryService
 {

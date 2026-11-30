@@ -9,6 +9,12 @@ using Prothia.API.Workshop.Domain.Repositories;
 
 namespace Prothia.API.Workshop.Application.Internal.CommandServices;
 
+/// <summary>
+/// Implementation of the IMaintenanceScheduleCommandService interface, providing methods to handle maintenance schedule commands such as creation and completion of maintenance schedules.
+/// </summary>
+/// <param name="maintenanceScheduleRepository"></param>
+/// <param name="unitOfWork"></param>
+
 public class MaintenanceScheduleCommandService(
     IMaintenanceScheduleRepository maintenanceScheduleRepository,
     IUnitOfWork unitOfWork)

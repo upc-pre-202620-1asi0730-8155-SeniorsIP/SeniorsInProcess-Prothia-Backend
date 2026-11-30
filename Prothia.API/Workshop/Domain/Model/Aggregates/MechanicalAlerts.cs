@@ -4,6 +4,10 @@ using Prothia.API.Workshop.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Workshop.Domain.Model.Aggregates;
 
+/// <summary>
+/// Represents a mechanical alert for a prosthesis, including details such as the serial number, patient name, alert date, alert type, technician name, status, notes, and associated clinical professional ID. This class is an aggregate root in the domain model and encapsulates the business logic related to mechanical alerts.
+/// </summary>
+
 public partial class MechanicalAlerts : AggregateRoot
 {
     public const int PatientNameMaxLength = 150;
@@ -23,6 +27,7 @@ public partial class MechanicalAlerts : AggregateRoot
     public MechanicalAlertSeverity Severity { get; private set; }
     public MechanicalAlertStatus Status { get; private set; }
     public string OccurredAt { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     public bool IsResolved => Status == MechanicalAlertStatus.Resolved;
 
@@ -69,6 +74,7 @@ public partial class MechanicalAlerts : AggregateRoot
         OccurredAt = string.IsNullOrWhiteSpace(command.OccurredAt)
             ? DateTimeOffset.UtcNow.ToString("O")
             : command.OccurredAt.Trim();
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
     
     public void Resolve()

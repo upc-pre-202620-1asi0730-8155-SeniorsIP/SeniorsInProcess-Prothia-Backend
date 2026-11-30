@@ -7,6 +7,11 @@ using Prothia.API.Workshop.Domain.Repositories;
 
 namespace Prothia.API.Workshop.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 
+/// <summary>
+/// Entity Framework Core repository implementation for managing <see cref="MechanicalAlerts"/> aggregates.
+/// </summary>
+/// <param name="context">The application database context used for persistence operations.</param>
+
 public class MechanicalAlertRepository(AppDbContext context)
     : BaseRepository<MechanicalAlerts>(context), IMechanicalAlertRepository
 {

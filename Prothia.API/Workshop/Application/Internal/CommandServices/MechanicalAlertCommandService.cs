@@ -9,6 +9,13 @@ using Prothia.API.Workshop.Domain.Repositories;
 
 namespace Prothia.API.Workshop.Application.Internal.CommandServices;
 
+/// <summary>
+/// Represents the command service for handling mechanical alert commands, including creation and resolution of mechanical alerts. This service interacts with the mechanical alert repository and prosthesis repository to perform necessary operations and ensures that changes are persisted through the unit of work.
+/// </summary>
+/// <param name="mechanicalAlertRepository"></param>
+/// <param name="prosthesisRepository"></param>
+/// <param name="unitOfWork"></param>
+
 public class MechanicalAlertCommandService(
     IMechanicalAlertRepository mechanicalAlertRepository,
     IProsthesisRepository prosthesisRepository,
