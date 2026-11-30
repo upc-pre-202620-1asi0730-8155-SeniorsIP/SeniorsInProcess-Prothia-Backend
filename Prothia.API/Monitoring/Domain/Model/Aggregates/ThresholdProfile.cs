@@ -4,6 +4,9 @@ using Prothia.API.Shared.Domain.Model.Aggregates.Internal;
 
 namespace Prothia.API.Monitoring.Domain.Model.Aggregates;
 
+/// <summary>
+/// Represents a threshold profile in the monitoring domain, encapsulating threshold values for various gait parameters such as pelvic tilt, asymmetry, cadence, and impact peak. This aggregate root is responsible for managing the lifecycle of threshold profiles and ensuring that the values are within defined limits. It provides methods to create and update threshold profiles while enforcing validation rules to maintain data integrity.
+/// </summary>
 public partial class ThresholdProfile : AggregateRoot
 {
     public const int PelvicTiltMin = 0;
