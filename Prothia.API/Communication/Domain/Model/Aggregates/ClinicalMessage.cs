@@ -21,6 +21,8 @@ public partial class ClinicalMessage : AggregateRoot
     public string Timestamp { get; private set; }
     public bool IsSystem { get; private set; }
     public MessageDeliveryStatus Status { get; private set; }
+    public int? PatientId { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     protected ClinicalMessage()
     {
@@ -57,5 +59,7 @@ public partial class ClinicalMessage : AggregateRoot
             throw new ArgumentException($"Timestamp cannot exceed {TimestampMaxLength} characters.", nameof(command));
         IsSystem = command.IsSystem;
         Status = command.Status;
+        PatientId = command.PatientId;
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
 }

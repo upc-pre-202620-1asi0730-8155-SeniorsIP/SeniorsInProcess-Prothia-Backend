@@ -5,6 +5,10 @@ using Prothia.API.Patients.Domain.Repositories;
 
 namespace Prothia.API.Patients.Application.Internal.QueryServices;
 
+/// <summary>
+///  Provides a service for querying patient-related data, implementing the <see cref="IPatientQueryService"/> interface to facilitate retrieval of patient information based on various criteria such as ID and DNI.
+/// </summary>
+/// <param name="patientRepository"></param>
 public class PatientQueryService(IPatientRepository patientRepository) : IPatientQueryService
 {
     public async Task<IEnumerable<Patient>> Handle(GetAllPatientsQuery query,

@@ -5,6 +5,9 @@ using Prothia.API.Shared.Infrastructure.Interfaces.AspNetCore.Configuration.Exte
 
 namespace Prothia.API.Patients.Interfaces.Rest.Transform;
 
+/// <summary>
+///  Provides methods to transform a <see cref="CreatePatientResource"/> into a <see cref="CreatePatientCommand"/>, facilitating the conversion of RESTful API input into domain commands for patient creation.
+/// </summary>
 public static class CreatePatientCommandFromResourceAssembler
 {
     public static CreatePatientCommand ToCommandFromResource(CreatePatientResource resource) =>

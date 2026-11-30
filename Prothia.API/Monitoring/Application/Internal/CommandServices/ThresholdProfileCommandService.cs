@@ -10,6 +10,12 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Monitoring.Application.Internal.CommandServices;
 
+/// <summary>
+/// Represents a command service responsible for handling operations related to ThresholdProfile entities in the monitoring domain. This service provides methods to create and update threshold profiles, encapsulating the business logic required to manage threshold profile lifecycles. It coordinates with repositories and external services to ensure that threshold profiles are processed correctly and consistently within the application.
+/// </summary>
+/// <param name="thresholdProfileRepository"></param>
+/// <param name="externalPatientService"></param>
+/// <param name="unitOfWork"></param>
 public class ThresholdProfileCommandService(
     IThresholdProfileRepository thresholdProfileRepository,
     ExternalPatientService externalPatientService,

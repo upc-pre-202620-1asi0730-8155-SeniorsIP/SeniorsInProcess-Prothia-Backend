@@ -2,6 +2,11 @@
 
 namespace Prothia.API.Workshop.Domain.Model.ValueObjects;
 
+/// <summary>
+/// Represents a strongly-typed unique identifier for a mechanical alert
+/// </summary>
+/// <param name="Value"></param>
+
 public readonly record struct MechanicalAlertId(int Value) : IEntityId<int>
 {
     public static MechanicalAlertId Empty => new(0);

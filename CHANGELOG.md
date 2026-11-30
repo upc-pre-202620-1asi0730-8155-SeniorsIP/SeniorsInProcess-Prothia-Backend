@@ -23,6 +23,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Deprecated
 - No deprecated APIs or features are currently planned.
 
+## [1.1.0] - 2026-11-29
+
+### Added
+- Implemented complete IAM bounded context with user accounts, roles (`ERole`), BCrypt password hashing, JWT token generation, and managed account provisioning.
+- Added EF Core migrations and snapshot (`AddIamUsers`, `AddClinicOwnershipAndMessageScoping`) and JWT `TokenSettings` configuration.
+- Added clinic ownership and patient/clinical-professional message scoping across Analytics, Communication, Monitoring, Patients, and Workshop bounded contexts.
+- Added domain, application, infrastructure, and OpenAPI/Scalar code documentation across Shared, Patients, Prescriptions, Monitoring, Billing, Analytics, and Workshop bounded contexts.
+
+### Changed
+- Updated `Program.cs` authentication pipeline, role-based navigation options, and controller endpoints across bounded contexts.
+- Aligned `Prothia.API` version metadata and security package references for production deployment.
+
+### Fixed
+- Fixed Monitoring `ExternalPatientService` ACL integration and controller authorization attributes in `PatientsController` and monitoring controllers.
+
+### Security
+- Enforced JWT `[Authorize]` policies, role-based access control (RBAC), and clinic ownership isolation across API controllers.
+
+### Deprecated
+- No APIs or features were deprecated in this release.
+
 ## [1.0.0] - 2026-11-12
 
 ### Added

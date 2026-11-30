@@ -9,14 +9,19 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Prescriptions.Application.Internal.CommandServices;
 
+/// <summary>
+///     Handles commands that mutate <see cref="Exercise" /> aggregates.
+/// </summary>
 public class ExerciseCommandService(
     IExerciseRepository exerciseRepository,
     IUnitOfWork unitOfWork)
     : IExerciseCommandService
 {
+    /// <summary>Validates exercise name uniqueness, persists the new exercise, and returns the created aggregate.</summary>
     public async Task<Result<Exercise>> Handle(CreateExerciseCommand command,
         CancellationToken cancellationToken = default)
     {
+        // Prevent duplicate entries in the exercise catalog by name.
         var existing = await exerciseRepository.FindByNameAsync(command.Name, cancellationToken);
         if (existing is not null)
             return Result<Exercise>.Failure(PrescriptionsErrors.DuplicateExerciseName,

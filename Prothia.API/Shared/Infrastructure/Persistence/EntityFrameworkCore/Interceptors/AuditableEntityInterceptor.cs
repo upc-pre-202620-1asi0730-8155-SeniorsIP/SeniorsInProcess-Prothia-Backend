@@ -36,6 +36,7 @@ public sealed class AuditableEntityInterceptor : SaveChangesInterceptor
         foreach (var entry in context.ChangeTracker.Entries<IAuditableEntity>())
         {
             if (entry.State is EntityState.Added or EntityState.Modified) entry.Entity.UpdatedAt = now;
+            // Preserve CreatedAt if explicitly seeded; otherwise stamp it on first insert.
             if (entry.State == EntityState.Added) entry.Entity.CreatedAt ??= now;
         }
     }

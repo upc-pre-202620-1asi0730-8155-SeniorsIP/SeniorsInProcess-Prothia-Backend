@@ -8,6 +8,10 @@ using Prothia.API.Shared.Resources.Errors;
 
 namespace Prothia.API.Billing.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to transform billing action results into IActionResult for REST API responses.
+/// </summary>
+
 public static class BillingActionResultAssembler
 {
     private static int ToStatusCodeFromBillingError(BillingError error)

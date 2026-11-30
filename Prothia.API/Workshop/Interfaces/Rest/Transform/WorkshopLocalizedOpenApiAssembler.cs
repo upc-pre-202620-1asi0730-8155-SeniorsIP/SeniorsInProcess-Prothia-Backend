@@ -5,6 +5,10 @@ using Prothia.API.Workshop.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Workshop.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides OpenAPI operation and schema transformers to apply localized documentation metadata for the workshop REST endpoints.
+/// </summary>
+
 public static class WorkshopLocalizedOpenApiAssembler
 {
     private static readonly IReadOnlyDictionary<string, OperationDocumentation> Operations =

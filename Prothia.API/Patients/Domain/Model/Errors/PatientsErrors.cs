@@ -2,6 +2,9 @@ using Prothia.API.Shared.Domain.Model.Errors;
 
 namespace Prothia.API.Patients.Domain.Model.Errors;
 
+/// <summary>
+///  Represents various error states that can occur when managing patient data.
+/// </summary>
 public static class PatientsErrors
 {
     public static readonly Error PatientNotFound =

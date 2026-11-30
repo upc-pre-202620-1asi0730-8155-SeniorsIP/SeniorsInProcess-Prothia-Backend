@@ -1,3 +1,9 @@
-﻿namespace Prothia.API.Iam.Interfaces.Rest.Resources;
+﻿using System.ComponentModel.DataAnnotations;
 
-public record SignInResource;
+namespace Prothia.API.Iam.Interfaces.Rest.Resources;
+
+public record SignInResource(
+    [Required(ErrorMessage = "Username is required.")]
+    string Username,
+    [Required(ErrorMessage = "Password is required.")]
+    string Password);

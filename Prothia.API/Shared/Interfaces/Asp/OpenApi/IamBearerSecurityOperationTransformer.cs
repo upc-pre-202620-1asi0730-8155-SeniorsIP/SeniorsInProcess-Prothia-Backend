@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
@@ -16,8 +16,9 @@ public sealed class IamBearerSecurityOperationTransformer : IOpenApiOperationTra
     {
         var metadata = context.Description.ActionDescriptor.EndpointMetadata;
 
-        if (metadata.OfType<AllowAnonymousAttribute>().Any() ||
-            !metadata.OfType<AuthorizeAttribute>().Any())
+        // Skip endpoints that explicitly allow anonymous access or do not require authorization.
+        if (metadata.OfType<IAllowAnonymous>().Any() ||
+            !metadata.OfType<IAuthorizeData>().Any())
         {
             return Task.CompletedTask;
         }

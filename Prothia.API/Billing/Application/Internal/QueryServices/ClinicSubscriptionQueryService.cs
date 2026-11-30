@@ -5,6 +5,11 @@ using Prothia.API.Billing.Domain.Repositories;
 
 namespace Prothia.API.Billing.Application.Internal.QueryServices;
 
+/// <summary>
+/// Represents a service that handles queries related to clinic subscriptions.
+/// </summary>
+/// <param name="clinicSubscriptionRepository"></param>
+
 public class ClinicSubscriptionQueryService(IClinicSubscriptionRepository clinicSubscriptionRepository)
     : IClinicSubscriptionQueryService
 {

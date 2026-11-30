@@ -3,6 +3,9 @@ using Prothia.API.Patients.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Patients.Domain.Model.Aggregates;
 
+/// <summary>
+///  Represents a patient entity in the system, encapsulating all relevant information about the patient, including personal details, health status, and associated clinical professional.
+/// </summary>
 public partial class Patient
 {
     public const int MinAge = 1;
@@ -28,12 +31,19 @@ public partial class Patient
     
     public EPatientStatus Status {get; private set;}
 
+    public int? ClinicalProfessionalId { get; private set; }
+
     protected Patient()
     {
         FullName = null!;
         Dni = null!;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Patient"/> class based on the provided <see cref="CreatePatientCommand"/>.
+    /// </summary>
+    /// <param name="command"></param>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
     public Patient(CreatePatientCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
@@ -54,5 +64,6 @@ public partial class Patient
         Adherence = 0;
         Symmetry = 0;
         Status = EPatientStatus.Stable;
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
 }

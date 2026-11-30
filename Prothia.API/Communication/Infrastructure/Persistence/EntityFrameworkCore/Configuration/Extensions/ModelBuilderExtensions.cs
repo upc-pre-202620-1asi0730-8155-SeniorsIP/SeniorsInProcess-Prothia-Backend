@@ -44,6 +44,10 @@ public static class ModelBuilderExtensions
             .IsRequired();
         builder.Entity<ClinicalMessage>().Property(m => m.IsSystem).IsRequired();
         builder.Entity<ClinicalMessage>().Property(m => m.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
+        builder.Entity<ClinicalMessage>().Property(m => m.PatientId).IsRequired(false);
+        builder.Entity<ClinicalMessage>().Property(m => m.ClinicalProfessionalId).IsRequired(false);
+        builder.Entity<ClinicalMessage>().HasIndex(m => m.PatientId);
+        builder.Entity<ClinicalMessage>().HasIndex(m => m.ClinicalProfessionalId);
 
         // Clinical transmissions
         var sharedModulesComparer = new ValueComparer<IReadOnlyList<string>>(

@@ -1,5 +1,9 @@
 ﻿namespace Prothia.API.Billing.Domain.Model.ValueObjects;
 
+/// <summary>
+/// Represents a unique identifier for an invoice in the billing system.
+/// </summary>
+
 public sealed record InvoiceNumber
 {
     public const int MaxLength = 30;

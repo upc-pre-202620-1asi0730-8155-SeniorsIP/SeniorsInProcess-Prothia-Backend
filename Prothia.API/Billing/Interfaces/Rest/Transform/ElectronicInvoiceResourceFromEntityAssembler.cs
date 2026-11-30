@@ -4,6 +4,10 @@ using Prothia.API.Shared.Infrastructure.Interfaces.AspNetCore.Configuration.Exte
 
 namespace Prothia.API.Billing.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to transform ElectronicInvoice domain entities into ElectronicInvoiceResource for REST API responses.
+/// </summary>
+
 public static class ElectronicInvoiceResourceFromEntityAssembler
 {
     public static ElectronicInvoiceResource ToResourceFromEntity(ElectronicInvoice entity) =>

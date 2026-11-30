@@ -4,6 +4,9 @@ using Prothia.API.Shared.Infrastructure.Interfaces.AspNetCore.Configuration.Exte
 
 namespace Prothia.API.Patients.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to transform a <see cref="Patient"/> entity into a <see cref="PatientResource"/>, facilitating the conversion of domain entities into RESTful API resources for patient representation.
+/// </summary>
 public static class PatientResourceFromEntityAssembler
 {
     public static PatientResource ToResourceFromEntity(Patient entity)

@@ -9,6 +9,12 @@ using Prothia.API.Shared.Application.Model;
 using Prothia.API.Shared.Domain.Repositories;
 namespace Prothia.API.Monitoring.Application.Internal.CommandServices;
 
+/// <summary>
+/// Represents a command service responsible for handling operations related to Alert entities in the monitoring domain. This service provides methods to create and solve alerts, encapsulating the business logic required to manage alert lifecycles. It coordinates with repositories and external services to ensure that alerts are processed correctly and consistently within the application.
+/// </summary>
+/// <param name="alertRepository"></param>
+/// <param name="externalPatientService"></param>
+/// <param name="unitOfWork"></param>
 public class AlertCommandService(
     IAlertRepository alertRepository,
     ExternalPatientService externalPatientService,

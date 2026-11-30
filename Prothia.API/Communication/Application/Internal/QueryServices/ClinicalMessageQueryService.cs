@@ -11,7 +11,10 @@ public class ClinicalMessageQueryService(IClinicalMessageRepository clinicalMess
     public async Task<IEnumerable<ClinicalMessage>> Handle(GetAllClinicalMessagesQuery query,
         CancellationToken cancellationToken = default)
     {
-        return await clinicalMessageRepository.ListAsNoTrackingAsync(cancellationToken);
+        return await clinicalMessageRepository.ListByScopeAsync(
+            query.PatientId,
+            query.ClinicalProfessionalId,
+            cancellationToken);
     }
 
     public async Task<ClinicalMessage?> Handle(GetClinicalMessageByIdQuery query,

@@ -9,6 +9,7 @@ public class LoggingCommandBehavior<TCommand>(
     ILogger<LoggingCommandBehavior<TCommand>> logger)
     : ICommandPipelineBehavior<TCommand> where TCommand : ICommand
 {
+    /// <summary>Logs before and after invoking the next command handler in the pipeline.</summary>
     public async Task Handle(
         TCommand command,
         CommandHandlerDelegate next,

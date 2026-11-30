@@ -42,6 +42,7 @@ public sealed class DispatchDomainEventsInterceptor(IMediator mediator) : SaveCh
             .SelectMany(e => e.DomainEvents)
             .ToList();
 
+        // Clear events before publishing to avoid duplicate dispatches if a handler triggers another SaveChanges.
         foreach (var aggregateRoot in aggregateRoots)
         {
             aggregateRoot.ClearDomainEvents();

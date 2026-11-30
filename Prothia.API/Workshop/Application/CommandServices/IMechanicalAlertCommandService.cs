@@ -4,6 +4,10 @@ using Prothia.API.Workshop.Domain.Model.Commands;
 
 namespace Prothia.API.Workshop.Application.CommandServices;
 
+/// <summary>
+/// Interface for handling mechanical alert commands, including creation and resolution of mechanical alerts.
+/// </summary>
+
 public interface IMechanicalAlertCommandService
 {
     Task<Result<MechanicalAlerts>> Handle(CreateMechanicalAlertCommand command,

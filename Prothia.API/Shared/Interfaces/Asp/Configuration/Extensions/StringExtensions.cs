@@ -2,6 +2,9 @@
 
 namespace Prothia.API.Shared.Interfaces.Asp.Configuration.Extensions;
 
+/// <summary>
+///     String helpers for ASP.NET Core route naming conventions.
+/// </summary>
 public static partial class StringExtensions
 {
     [GeneratedRegex("(?<!^)([A-Z])", RegexOptions.Compiled)]

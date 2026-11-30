@@ -5,6 +5,11 @@ using Prothia.API.Workshop.Domain.Repositories;
 
 namespace Prothia.API.Workshop.Application.Internal.QueryServices;
 
+/// <summary>
+/// Represents the query service for handling maintenance schedule queries, including retrieval of all maintenance schedules and retrieval of a specific maintenance schedule by its ID. This service interacts with the maintenance schedule repository to perform necessary operations.
+/// </summary>
+/// <param name="maintenanceScheduleRepository"></param>
+
 public class MaintenanceScheduleQueryService(IMaintenanceScheduleRepository maintenanceScheduleRepository)
     : IMaintenanceScheduleQueryService
 {
