@@ -23,6 +23,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Deprecated
 - No deprecated APIs or features are currently planned.
 
+## [1.2.0] - 2026-11-29
+
+### Added
+- Added `ThreeMonthDemoSeeder` to idempotently populate a cohesive 3-month longitudinal dataset across all clinic patients (12 weekly gait sessions per patient, resolved/pending clinical alerts, rehabilitation prescriptions, threshold profiles, workshop prostheses/maintenances/mechanical alerts, clinical messages/transmissions, consolidated quarterly + Month-2 clinical reports, and monthly invoices).
+- Automatically provisioned linked IAM patient user accounts (`CreatedByUserId` + `PatientId`) for all clinic patients missing portal credentials.
+
+### Changed
+- Calibrated baseline adherence, symmetry, and status for legacy clinic patients initially registered with `0%` metrics so dashboard analytics stay consistent with 3-month history.
+
+### Fixed
+- Eliminated missing threshold profiles, prescriptions, reports, and accounts across secondary clinic patients.
+
+### Security
+- Kept password hashing (`BCrypt`) and clinic-scoped `CreatedByUserId` / `ClinicalProfessionalId` isolation intact for all seeded accounts and clinical entities.
+
+### Deprecated
+- No APIs or features were deprecated in this release.
+
 ## [1.1.1] - 2026-11-29
 
 ### Added

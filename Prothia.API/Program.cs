@@ -419,6 +419,7 @@ using (var scope = app.Services.CreateScope())
             SeedDatabaseIfEmpty(context, logger);
             SeedIamUsersIfEmpty(context, services.GetRequiredService<IHashingService>(), logger);
             BackfillLegacySeedOwnership(context, logger);
+            ThreeMonthDemoSeeder.Seed(context, services.GetRequiredService<IHashingService>(), logger);
             logger.LogInformation("Database 'prothia-db' migrations applied and verified successfully.");
         }
         else
