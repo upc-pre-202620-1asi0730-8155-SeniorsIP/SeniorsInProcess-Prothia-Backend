@@ -5,6 +5,9 @@ using Prothia.API.Shared.Domain.Model.Aggregates.Internal;
 
 namespace Prothia.API.Monitoring.Domain.Model.Aggregates;
 
+/// <summary>
+/// Represents an alert in the monitoring domain, encapsulating information about the patient, deviation type, recorded value, threshold, severity, status, and timestamps for when the alert occurred and was resolved. This aggregate root is responsible for managing the lifecycle of alerts and raising domain events when significant actions occur, such as the creation or resolution of an alert.
+/// </summary>
 public partial class Alert : AggregateRoot
 {
     public const int PatientNameMaxLength = 150;

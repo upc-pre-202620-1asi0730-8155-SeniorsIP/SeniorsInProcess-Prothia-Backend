@@ -4,6 +4,9 @@ using Prothia.API.Shared.Domain.Model.Aggregates.Internal;
 
 namespace Prothia.API.Monitoring.Domain.Model.Aggregates;
 
+/// <summary>
+/// 
+/// </summary>
 public partial class GaitSession : AggregateRoot
 {
     public GaitSessionId Id { get; private set; }

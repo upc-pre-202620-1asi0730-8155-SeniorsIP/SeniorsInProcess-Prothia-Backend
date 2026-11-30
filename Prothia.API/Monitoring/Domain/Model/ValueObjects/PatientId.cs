@@ -2,6 +2,9 @@ using Prothia.API.Shared.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Monitoring.Domain.Model.ValueObjects;
 
+/// <summary>
+/// Represents a unique identifier for a patient, encapsulating the underlying integer value.
+/// </summary>
 public readonly record struct PatientId : IEntityId<int>
 {
     public int Value { get; }

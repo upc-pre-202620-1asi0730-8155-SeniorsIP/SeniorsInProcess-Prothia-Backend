@@ -5,6 +5,10 @@ using Prothia.API.Monitoring.Domain.Repositories;
 
 namespace Prothia.API.Monitoring.Application.Internal.QueryServices;
 
+/// <summary>
+/// Represents a query service responsible for handling operations related to ThresholdProfile entities in the monitoring domain. This service provides methods to retrieve threshold profiles based on various criteria, encapsulating the business logic required to manage threshold profile queries. It coordinates with repositories to ensure that threshold profile data is retrieved correctly and efficiently within the application.
+/// </summary>
+/// <param name="thresholdProfileRepository"></param>
 public class ThresholdProfileQueryService(IThresholdProfileRepository thresholdProfileRepository)
     : IThresholdProfileQueryService
 {

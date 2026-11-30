@@ -7,6 +7,10 @@ using Prothia.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Reposito
 
 namespace Prothia.API.Monitoring.Infrastructure.Repositories;
 
+/// <summary>
+/// Represents a repository for managing ThresholdProfile entities in the monitoring domain, providing methods to retrieve threshold profiles based on specific criteria such as patient ID. This class extends the BaseRepository class, inheriting basic CRUD operations while implementing the IThresholdProfileRepository interface to add domain-specific query capabilities for threshold profiles.
+/// </summary>
+/// <param name="context"></param>
 public class ThresholdProfileRepository(AppDbContext context)
     : BaseRepository<ThresholdProfile>(context), IThresholdProfileRepository
 {

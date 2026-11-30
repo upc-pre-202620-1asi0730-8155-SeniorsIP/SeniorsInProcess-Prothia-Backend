@@ -8,6 +8,9 @@ using Prothia.API.Shared.Resources.Errors;
 
 namespace Prothia.API.Monitoring.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Represents a utility class responsible for assembling IActionResult instances from various domain model results related to monitoring operations. This assembler provides methods to convert domain-specific results, such as alerts, threshold profiles, and gait sessions, into appropriate HTTP responses for RESTful API endpoints. It handles success and error scenarios, mapping domain errors to corresponding HTTP status codes and generating problem details for client consumption. The MonitoringActionResultAssembler serves as a bridge between the domain layer and the presentation layer, ensuring consistent and meaningful API responses based on the outcomes of monitoring operations.
+/// </summary>
 public class MonitoringActionResultAssembler
 {
     private static int ToStatusCodeFromMonitoringError(MonitoringError error)
