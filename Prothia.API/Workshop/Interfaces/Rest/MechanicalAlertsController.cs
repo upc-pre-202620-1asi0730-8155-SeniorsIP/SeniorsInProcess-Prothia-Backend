@@ -16,6 +16,15 @@ using Prothia.API.Workshop.Interfaces.Rest.Transform;
 
 namespace Prothia.API.Workshop.Interfaces.Rest;
 
+/// <summary>
+/// REST API controller for managing mechanical and structural fatigue alerts within a clinic workshop.
+/// </summary>
+/// <param name="mechanicalAlertCommandService">The command service for creating and resolving mechanical alerts.</param>
+/// <param name="mechanicalAlertQueryService">The query service for retrieving mechanical alerts.</param>
+/// <param name="currentUser">The service providing context about the currently authenticated user and their clinic.</param>
+/// <param name="errorLocalizer">The localizer for domain error messages.</param>
+/// <param name="problemDetailsFactory">The factory for generating standardized HTTP problem details responses.</param>
+
 [ApiController]
 [Route("api/v1/[controller]")]
 [Authorize]

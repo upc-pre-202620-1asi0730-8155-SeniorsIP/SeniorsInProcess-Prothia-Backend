@@ -5,6 +5,10 @@ using Prothia.API.Workshop.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Workshop.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides transformation methods to convert a <see cref="CreateMaintenanceScheduleResource"/> into a <see cref="CreateMaintenanceScheduleCommand"/>.
+/// </summary>
+
 public static class CreateMaintenanceScheduleCommandFromResourceAssembler
 {
     public static CreateMaintenanceScheduleCommand ToCommandFromResource(CreateMaintenanceScheduleResource resource) =>

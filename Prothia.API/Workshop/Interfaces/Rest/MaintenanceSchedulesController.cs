@@ -13,6 +13,15 @@ using Prothia.API.Workshop.Interfaces.Rest.Transform;
 
 namespace Prothia.API.Workshop.Interfaces.Rest;
 
+/// <summary>
+/// REST API controller for managing preventive and corrective prosthesis maintenance schedules within a clinic workshop.
+/// </summary>
+/// <param name="maintenanceScheduleCommandService">The command service for creating and completing maintenance schedules.</param>
+/// <param name="maintenanceScheduleQueryService">The query service for retrieving maintenance schedules.</param>
+/// <param name="currentUser">The service providing context about the currently authenticated user and their clinic.</param>
+/// <param name="errorLocalizer">The localizer for domain error messages.</param>
+/// <param name="problemDetailsFactory">The factory for generating standardized HTTP problem details responses.</param>
+
 [ApiController]
 [Route("api/v1/[controller]")]
 [Authorize]

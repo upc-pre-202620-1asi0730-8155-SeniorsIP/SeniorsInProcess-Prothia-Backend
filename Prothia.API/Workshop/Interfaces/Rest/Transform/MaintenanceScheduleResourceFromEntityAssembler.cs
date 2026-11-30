@@ -4,6 +4,10 @@ using Prothia.API.Workshop.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Workshop.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides transformation methods to convert a <see cref="MaintenanceSchedule"/> aggregate into a <see cref="MaintenanceScheduleResource"/>.
+/// </summary>
+
 public static class MaintenanceScheduleResourceFromEntityAssembler
 {
     public static MaintenanceScheduleResource ToResourceFromEntity(MaintenanceSchedule entity) =>

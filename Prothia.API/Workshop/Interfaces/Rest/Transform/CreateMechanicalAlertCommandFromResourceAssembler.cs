@@ -5,6 +5,10 @@ using Prothia.API.Workshop.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Workshop.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides transformation methods to convert a <see cref="CreateMechanicalAlertResource"/> into a <see cref="CreateMechanicalAlertCommand"/>.
+/// </summary>
+
 public static class CreateMechanicalAlertCommandFromResourceAssembler
 {
     public static CreateMechanicalAlertCommand ToCommandFromResource(CreateMechanicalAlertResource resource) =>

@@ -5,6 +5,10 @@ using Prothia.API.Workshop.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Workshop.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides transformation methods to convert a <see cref="CreateProsthesisResource"/> into a <see cref="CreateProsthesisCommand"/>.
+/// </summary>
+
 public static class CreateProsthesisCommandFromResourceAssembler
 {
     public static CreateProsthesisCommand ToCommandFromResource(CreateProsthesisResource resource) =>
