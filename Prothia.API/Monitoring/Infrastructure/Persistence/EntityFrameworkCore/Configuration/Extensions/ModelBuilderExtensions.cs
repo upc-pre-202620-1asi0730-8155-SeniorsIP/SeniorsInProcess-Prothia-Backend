@@ -5,6 +5,9 @@ using Prothia.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configur
 
 namespace Prothia.API.Monitoring.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 
+/// <summary>
+/// Provides extension methods for configuring the monitoring domain model in Entity Framework Core. This class contains methods to apply entity configurations for Alert, ThresholdProfile, and GaitSession aggregates, including key definitions, property conversions, and index configurations. It ensures that the domain model is correctly mapped to the database schema while maintaining the integrity of strongly typed identifiers and value objects.
+/// </summary>
 public static class ModelBuilderExtensions
 {
 
