@@ -2,10 +2,10 @@ using System.Net.Mime;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
-using Prothia.API.Analytics.Application.Internal.OutboundServices.ACL;
 using Prothia.API.Iam.Application.Internal.OutboundServices;
 using Prothia.API.Iam.Domain.Model.ValueObjects;
 using Prothia.API.Monitoring.Application.CommandServices;
+using Prothia.API.Monitoring.Application.Internal.Acl;
 using Prothia.API.Monitoring.Application.QueryServices;
 using Prothia.API.Monitoring.Domain.Model.Queries;
 using Prothia.API.Monitoring.Domain.Model.ValueObjects;
@@ -19,6 +19,7 @@ namespace Prothia.API.Monitoring.Interfaces;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize]
 [Produces(MediaTypeNames.Application.Json)]
 [Tags("Available Gait Sessions Endpoints.")]
 public class GaitSessionsController(
