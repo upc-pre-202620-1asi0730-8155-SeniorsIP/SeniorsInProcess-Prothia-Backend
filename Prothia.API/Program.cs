@@ -418,6 +418,7 @@ using (var scope = app.Services.CreateScope())
             }
             SeedDatabaseIfEmpty(context, logger);
             SeedIamUsersIfEmpty(context, services.GetRequiredService<IHashingService>(), logger);
+            BackfillLegacySeedOwnership(context, logger);
             logger.LogInformation("Database 'prothia-db' migrations applied and verified successfully.");
         }
         else
@@ -726,6 +727,57 @@ static void SeedIamUsersIfEmpty(AppDbContext context, IHashingService hashingSer
 
     context.Set<User>().AddRange(managedUsers);
     context.SaveChanges();
+}
+
+static void BackfillLegacySeedOwnership(AppDbContext context, ILogger logger)
+{
+    var demoClinician = context.Set<User>().FirstOrDefault(u => u.NormalizedUsername == "lic.salazar")
+                        ?? context.Set<User>().FirstOrDefault(u => u.Role == ERole.ClinicalProfessional);
+    if (demoClinician is null) return;
+
+    var clinicianId = demoClinician.Id.Value;
+
+    // Assign clinic ownership on pre-IAM seeded rows whose nullable ownership columns stayed NULL after migrating from v1.0.0.
+    string[] clinicOwnershipBackfillQueries =
+    [
+        "UPDATE patients SET clinical_professional_id = {0} WHERE clinical_professional_id IS NULL",
+        "UPDATE prostheses SET clinical_professional_id = {0} WHERE clinical_professional_id IS NULL",
+        "UPDATE mechanical_alerts SET clinical_professional_id = {0} WHERE clinical_professional_id IS NULL",
+        "UPDATE maintenance_schedules SET clinical_professional_id = {0} WHERE clinical_professional_id IS NULL",
+        "UPDATE clinic_subscriptions SET clinical_professional_id = {0} WHERE clinical_professional_id IS NULL",
+        "UPDATE electronic_invoices SET clinical_professional_id = {0} WHERE clinical_professional_id IS NULL",
+        "UPDATE clinical_messages SET clinical_professional_id = {0} WHERE clinical_professional_id IS NULL"
+    ];
+
+    var updatedRows = 0;
+    foreach (var query in clinicOwnershipBackfillQueries)
+    {
+        updatedRows += context.Database.ExecuteSqlRaw(query, clinicianId);
+    }
+
+    var defaultPatientId = context.Set<Prothia.API.Patients.Domain.Model.Aggregates.Patient>()
+        .Where(p => p.Id == 1)
+        .Select(p => (int?)p.Id)
+        .FirstOrDefault()
+        ?? context.Set<Prothia.API.Patients.Domain.Model.Aggregates.Patient>()
+            .OrderBy(p => p.Id)
+            .Select(p => (int?)p.Id)
+            .FirstOrDefault();
+
+    if (defaultPatientId.HasValue)
+    {
+        updatedRows += context.Database.ExecuteSqlRaw(
+            "UPDATE clinical_messages SET patient_id = {0} WHERE patient_id IS NULL",
+            defaultPatientId.Value);
+    }
+
+    if (updatedRows > 0)
+    {
+        logger.LogInformation(
+            "Backfilled clinic ownership ({ClinicianId}) across {UpdatedRows} legacy record(s).",
+            clinicianId,
+            updatedRows);
+    }
 }
 
 public partial class Program { }
