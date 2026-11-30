@@ -5,6 +5,10 @@ using Prothia.API.Workshop.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Workshop.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 
+/// <summary>
+/// Provides extension methods for <see cref="ModelBuilder"/> to configure Entity Framework Core mappings for the workshop bounded context.
+/// </summary>
+
 public static class ModelBuilderExtensions
 {
     public static void ApplyWorkshopConfiguration(this ModelBuilder builder)
