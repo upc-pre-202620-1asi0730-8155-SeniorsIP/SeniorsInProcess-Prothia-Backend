@@ -4,6 +4,10 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Billing.Domain.Repositories;
 
+/// <summary>
+/// Represents a repository for managing electronic invoices in the billing domain.
+/// </summary>
+
 public interface IElectronicInvoiceRepository : IBaseRepository<ElectronicInvoice>
 {
     Task<ElectronicInvoice?> FindByInvoiceNumberAsync(InvoiceNumber invoiceNumber,

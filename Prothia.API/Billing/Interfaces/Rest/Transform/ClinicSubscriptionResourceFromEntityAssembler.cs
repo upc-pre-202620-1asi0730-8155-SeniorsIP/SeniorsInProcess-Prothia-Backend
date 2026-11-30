@@ -3,6 +3,10 @@ using Prothia.API.Billing.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Billing.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to transform ClinicSubscription domain entities into ClinicSubscriptionResource for REST API responses.
+/// </summary>
+
 public static class ClinicSubscriptionResourceFromEntityAssembler
 {
     public static ClinicSubscriptionResource ToResourceFromEntity(ClinicSubscription entity) =>

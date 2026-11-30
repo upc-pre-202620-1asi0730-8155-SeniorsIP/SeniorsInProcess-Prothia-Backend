@@ -9,6 +9,12 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Billing.Application.Internal.CommandServices;
 
+/// <summary>
+/// Represents a service that handles commands related to electronic invoices.
+/// </summary>
+/// <param name="electronicInvoiceRepository"></param>
+/// <param name="unitOfWork"></param>
+
 public class ElectronicInvoiceCommandService(
     IElectronicInvoiceRepository electronicInvoiceRepository,
     IUnitOfWork unitOfWork)

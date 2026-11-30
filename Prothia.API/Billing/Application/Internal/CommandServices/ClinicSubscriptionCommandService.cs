@@ -9,6 +9,12 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Billing.Application.Internal.CommandServices;
 
+/// <summary>
+/// Represents a service that handles commands related to clinic subscriptions.
+/// </summary>
+/// <param name="clinicSubscriptionRepository"></param>
+/// <param name="unitOfWork"></param>
+
 public class ClinicSubscriptionCommandService(
     IClinicSubscriptionRepository clinicSubscriptionRepository,
     IUnitOfWork unitOfWork)

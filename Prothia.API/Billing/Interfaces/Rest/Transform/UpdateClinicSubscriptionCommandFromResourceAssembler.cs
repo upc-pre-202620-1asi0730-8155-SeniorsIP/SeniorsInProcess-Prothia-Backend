@@ -4,6 +4,10 @@ using Prothia.API.Billing.Interfaces.Rest.Resources;
 
 namespace Prothia.API.Billing.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to transform UpdateClinicSubscriptionResource into UpdateClinicSubscriptionCommand for processing in the billing domain.
+/// </summary>
+
 public static class UpdateClinicSubscriptionCommandFromResourceAssembler
 {
     public static UpdateClinicSubscriptionCommand ToCommandFromResource(int id,

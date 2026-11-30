@@ -24,6 +24,7 @@ public partial class ElectronicInvoice : AggregateRoot
     public InvoiceStatus Status { get; private set; }
     public string StatusLabel { get; private set; }
     public string DownloadUrl { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     protected ElectronicInvoice()
     {
@@ -54,6 +55,7 @@ public partial class ElectronicInvoice : AggregateRoot
         Status = command.Status;
         StatusLabel = ValidateRequiredString(command.StatusLabel, StatusLabelMaxLength, nameof(command.StatusLabel));
         DownloadUrl = ValidateRequiredString(command.DownloadUrl, DownloadUrlMaxLength, nameof(command.DownloadUrl));
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
 
     private static string ValidateRequiredString(string? value, int maxLength, string paramName)

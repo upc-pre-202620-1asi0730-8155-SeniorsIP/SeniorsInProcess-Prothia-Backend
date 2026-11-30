@@ -2,6 +2,10 @@ using Prothia.API.Shared.Domain.Model.Errors;
 
 namespace Prothia.API.Billing.Domain.Model.Errors;
 
+/// <summary>
+/// Contains error definitions related to billing operations, including errors for clinic subscriptions and electronic invoices.
+/// </summary>
+
 public static class BillingErrors
 {
     public static readonly Error ClinicSubscriptionNotFound = Error.NotFound(

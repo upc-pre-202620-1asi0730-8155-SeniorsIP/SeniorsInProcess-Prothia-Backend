@@ -5,6 +5,11 @@ using Prothia.API.Billing.Domain.Repositories;
 
 namespace Prothia.API.Billing.Application.Internal.QueryServices;
 
+/// <summary>
+/// Represents a service that handles queries related to electronic invoices.
+/// </summary>
+/// <param name="electronicInvoiceRepository"></param>
+
 public class ElectronicInvoiceQueryService(IElectronicInvoiceRepository electronicInvoiceRepository)
     : IElectronicInvoiceQueryService
 {

@@ -2,6 +2,11 @@ using Prothia.API.Shared.Domain.Model.ValueObjects;
 
 namespace Prothia.API.Billing.Domain.Model.ValueObjects;
 
+/// <summary>
+/// Represents a unique identifier for a clinic subscription in the billing system.
+/// </summary>
+/// <param name="Value"></param>
+
 public readonly record struct ClinicSubscriptionId(int Value) : IEntityId<int>
 {
     public static ClinicSubscriptionId Empty => new(0);
