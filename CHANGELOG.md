@@ -23,6 +23,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Deprecated
 - No deprecated APIs or features are currently planned.
 
+## [1.1.1] - 2026-11-29
+
+### Added
+- No new features were recorded for this release.
+
+### Changed
+- Added startup ownership backfill (`BackfillLegacySeedOwnership`) after IAM user seeding in `Program.cs`.
+
+### Fixed
+- Assigned default clinic ownership (`clinical_professional_id`) and patient message links (`patient_id`) to pre-IAM seeded records left with `NULL` values after migrating from `1.0.0`.
+
+### Security
+- Preserved strict clinic ownership isolation across endpoints while restoring visibility for migrated clinic seed records.
+
+### Deprecated
+- No APIs or features were deprecated in this release.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added
