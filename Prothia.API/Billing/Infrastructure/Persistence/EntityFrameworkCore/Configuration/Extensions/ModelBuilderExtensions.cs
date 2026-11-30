@@ -28,6 +28,8 @@ public static class ModelBuilderExtensions
             .HasMaxLength(ClinicSubscription.DateMaxLength).IsRequired();
         builder.Entity<ClinicSubscription>().Property(s => s.UsedQuota).IsRequired();
         builder.Entity<ClinicSubscription>().Property(s => s.TotalQuota).IsRequired();
+        builder.Entity<ClinicSubscription>().Property(s => s.ClinicalProfessionalId).IsRequired(false);
+        builder.Entity<ClinicSubscription>().HasIndex(s => s.ClinicalProfessionalId);
         builder.Entity<ClinicSubscription>().OwnsOne(s => s.PaymentMethod, pm =>
         {
             pm.WithOwner().HasForeignKey("Id");
@@ -63,6 +65,8 @@ public static class ModelBuilderExtensions
             .HasMaxLength(ElectronicInvoice.StatusLabelMaxLength).IsRequired();
         builder.Entity<ElectronicInvoice>().Property(i => i.DownloadUrl)
             .HasMaxLength(ElectronicInvoice.DownloadUrlMaxLength).IsRequired();
+        builder.Entity<ElectronicInvoice>().Property(i => i.ClinicalProfessionalId).IsRequired(false);
         builder.Entity<ElectronicInvoice>().HasIndex(i => i.InvoiceNumber).IsUnique();
+        builder.Entity<ElectronicInvoice>().HasIndex(i => i.ClinicalProfessionalId);
     }
 }

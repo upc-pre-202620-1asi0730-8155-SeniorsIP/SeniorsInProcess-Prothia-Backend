@@ -10,4 +10,5 @@ public record CreateElectronicInvoiceCommand(
     string Currency,
     InvoiceStatus Status,
     string StatusLabel,
-    string DownloadUrl);
+    string DownloadUrl,
+    int? ClinicalProfessionalId = null);

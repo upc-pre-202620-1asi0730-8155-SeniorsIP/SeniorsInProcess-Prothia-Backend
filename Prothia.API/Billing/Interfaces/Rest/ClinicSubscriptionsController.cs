@@ -1,4 +1,4 @@
-using System.Net.Mime;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Prothia.API.Billing.Application.CommandServices;
@@ -6,6 +6,8 @@ using Prothia.API.Billing.Application.QueryServices;
 using Prothia.API.Billing.Domain.Model.Queries;
 using Prothia.API.Billing.Interfaces.Rest.Resources;
 using Prothia.API.Billing.Interfaces.Rest.Transform;
+using Prothia.API.Iam.Application.Internal.OutboundServices;
+using Prothia.API.Iam.Domain.Model.ValueObjects;
 using Prothia.API.Shared.Interfaces.Rest.ProblemDetails;
 using Prothia.API.Shared.Resources.Errors;
 
@@ -13,11 +15,12 @@ namespace Prothia.API.Billing.Interfaces.Rest;
 
 [ApiController]
 [Route("api/v1/[controller]")]
-[Produces(MediaTypeNames.Application.Json)]
+[Authorize(Roles = nameof(ERole.ClinicalProfessional))]
 [Tags("Available Clinic Subscriptions Endpoints.")]
 public class ClinicSubscriptionsController(
     IClinicSubscriptionCommandService clinicSubscriptionCommandService,
     IClinicSubscriptionQueryService clinicSubscriptionQueryService,
+    ICurrentUserService currentUser,
     IStringLocalizer<ErrorMessages> errorLocalizer,
     ProblemDetailsFactory problemDetailsFactory)
     : ControllerBase
@@ -26,14 +29,19 @@ public class ClinicSubscriptionsController(
     private readonly ProblemDetailsFactory _problemDetailsFactory = problemDetailsFactory;
 
     [HttpPost]
-    [EndpointSummary("Create Clinic Subscriptions")]
-    [EndpointDescription("Create a new institutional clinic subscription.")]
+    [EndpointSummary("Create an institutional clinic subscription")]
+    [EndpointDescription("Creates an institutional SaaS subscription plan (plan tier, annual fee, patient monitoring quota, renewal dates, and corporate payment method) for the authenticated ClinicalProfessional. Authorized role: ClinicalProfessional.")]
     [ProducesResponseType(typeof(ClinicSubscriptionResource), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> CreateClinicSubscription([FromBody] CreateClinicSubscriptionResource resource,
         CancellationToken cancellationToken)
     {
-        var command = CreateClinicSubscriptionCommandFromResourceAssembler.ToCommandFromResource(resource);
+        var command = CreateClinicSubscriptionCommandFromResourceAssembler.ToCommandFromResource(resource) with
+        {
+            ClinicalProfessionalId = currentUser.UserId
+        };
         var result = await clinicSubscriptionCommandService.Handle(command, cancellationToken);
 
         return BillingActionResultAssembler.ToActionResultFromClinicSubscriptionResult(
@@ -48,25 +56,53 @@ public class ClinicSubscriptionsController(
     }
 
     [HttpGet]
-    [EndpointSummary("Get Clinic Subscriptions")]
-    [EndpointDescription("Get all institutional clinic subscriptions.")]
+    [EndpointSummary("Get clinic subscriptions")]
+    [EndpointDescription("Retrieves the active institutional SaaS subscription and patient quota usage for the authenticated ClinicalProfessional's clinic. Authorized role: ClinicalProfessional.")]
     [ProducesResponseType(typeof(IEnumerable<ClinicSubscriptionResource>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> GetClinicSubscriptions(CancellationToken cancellationToken = default)
     {
+        if (currentUser.UserId is null)
+            return Ok(Array.Empty<ClinicSubscriptionResource>());
+
         var subscriptions = await clinicSubscriptionQueryService.Handle(new GetAllClinicSubscriptionsQuery(),
             cancellationToken);
-        return Ok(subscriptions.Select(ClinicSubscriptionResourceFromEntityAssembler.ToResourceFromEntity));
+        var scoped = subscriptions.Where(s => s.ClinicalProfessionalId == currentUser.UserId.Value);
+        return Ok(scoped.Select(ClinicSubscriptionResourceFromEntityAssembler.ToResourceFromEntity));
     }
 
     [HttpGet("{id:int}")]
-    [EndpointSummary("Get Clinic Subscriptions by Id")]
-    [EndpointDescription("Get a clinic subscription by its unique identifier.")]
+    [EndpointSummary("Get a clinic subscription by ID")]
+    [EndpointDescription("Retrieves a specific institutional clinic subscription by its unique identifier, enforcing clinic ownership. Authorized role: ClinicalProfessional.")]
     [ProducesResponseType(typeof(ClinicSubscriptionResource), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetClinicSubscriptionById(int id, CancellationToken cancellationToken = default)
     {
+        if (id <= 0)
+        {
+            return _problemDetailsFactory.CreateStatusProblemDetails(
+                this,
+                StatusCodes.Status400BadRequest,
+                "Bad Request",
+                "Clinic subscription id must be greater than zero.");
+        }
+
         var subscription = await clinicSubscriptionQueryService.Handle(new GetClinicSubscriptionByIdQuery(id),
             cancellationToken);
+
+        if (subscription is not null &&
+            (currentUser.UserId is null || subscription.ClinicalProfessionalId != currentUser.UserId.Value))
+        {
+            return _problemDetailsFactory.CreateStatusProblemDetails(
+                this,
+                StatusCodes.Status403Forbidden,
+                "Forbidden",
+                "You can only access subscriptions belonging to your clinic.");
+        }
 
         return BillingActionResultAssembler.ToActionResultFromGetClinicSubscriptionByIdResult(
             this,
@@ -78,14 +114,37 @@ public class ClinicSubscriptionsController(
     }
 
     [HttpPut("{id:int}")]
-    [EndpointSummary("Update Clinic Subscriptions")]
-    [EndpointDescription("Update an existing institutional clinic subscription.")]
+    [EndpointSummary("Update an institutional clinic subscription")]
+    [EndpointDescription("Updates the plan quota, renewal status, or corporate payment card details of an existing institutional clinic subscription. Authorized role: ClinicalProfessional.")]
     [ProducesResponseType(typeof(ClinicSubscriptionResource), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> UpdateClinicSubscription(int id,
         [FromBody] UpdateClinicSubscriptionResource resource, CancellationToken cancellationToken = default)
     {
+        if (id <= 0)
+        {
+            return _problemDetailsFactory.CreateStatusProblemDetails(
+                this,
+                StatusCodes.Status400BadRequest,
+                "Bad Request",
+                "Clinic subscription id must be greater than zero.");
+        }
+
+        var existing = await clinicSubscriptionQueryService.Handle(new GetClinicSubscriptionByIdQuery(id),
+            cancellationToken);
+        if (existing is not null &&
+            (currentUser.UserId is null || existing.ClinicalProfessionalId != currentUser.UserId.Value))
+        {
+            return _problemDetailsFactory.CreateStatusProblemDetails(
+                this,
+                StatusCodes.Status403Forbidden,
+                "Forbidden",
+                "You can only update subscriptions belonging to your clinic.");
+        }
+
         var command = UpdateClinicSubscriptionCommandFromResourceAssembler.ToCommandFromResource(id, resource);
         var result = await clinicSubscriptionCommandService.Handle(command, cancellationToken);
 

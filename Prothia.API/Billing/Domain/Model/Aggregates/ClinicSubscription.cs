@@ -22,6 +22,7 @@ public partial class ClinicSubscription : AggregateRoot
     public int UsedQuota { get; private set; }
     public int TotalQuota { get; private set; }
     public PaymentMethod PaymentMethod { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     protected ClinicSubscription()
     {
@@ -54,6 +55,7 @@ public partial class ClinicSubscription : AggregateRoot
             command.UsedQuota,
             command.TotalQuota,
             command.PaymentMethod);
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
     
     public void Update(UpdateClinicSubscriptionCommand command)
