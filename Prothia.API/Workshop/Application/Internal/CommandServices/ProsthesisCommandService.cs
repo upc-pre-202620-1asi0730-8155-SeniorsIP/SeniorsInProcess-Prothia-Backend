@@ -9,6 +9,12 @@ using Prothia.API.Workshop.Domain.Repositories;
 
 namespace Prothia.API.Workshop.Application.Internal.CommandServices;
 
+/// <summary>
+/// Represents the command service for handling prosthesis commands, including creation and association of prostheses with patients and clinics. This service interacts with the prosthesis repository to perform necessary operations and ensures that changes are persisted through the unit of work.
+/// </summary>
+/// <param name="prosthesisRepository"></param>
+/// <param name="unitOfWork"></param>
+
 public class ProsthesisCommandService(
     IProsthesisRepository prosthesisRepository,
     IUnitOfWork unitOfWork)
