@@ -4,6 +4,10 @@ using Prothia.API.Shared.Domain.Model.Aggregates.Internal;
 
 namespace Prothia.API.Billing.Domain.Model.Aggregates;
 
+/// <summary>
+/// Represents a subscription for a clinic, including details about the plan, status, fees, quotas, and payment method.
+/// </summary>
+
 public partial class ClinicSubscription : AggregateRoot
 {
     public const int PlanNameMaxLength = 150;
