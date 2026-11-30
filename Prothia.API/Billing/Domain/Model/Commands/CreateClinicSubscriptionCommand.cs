@@ -12,4 +12,5 @@ public record CreateClinicSubscriptionCommand(
     string RenewalDate,
     int UsedQuota,
     int TotalQuota,
-    PaymentMethod PaymentMethod);
+    PaymentMethod PaymentMethod,
+    int? ClinicalProfessionalId = null);
