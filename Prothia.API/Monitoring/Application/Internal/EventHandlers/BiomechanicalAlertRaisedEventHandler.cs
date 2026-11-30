@@ -3,6 +3,10 @@ using Prothia.API.Shared.Application.Internal.EventHandlers;
 
 namespace Prothia.API.Monitoring.Application.Internal.EventHandlers;
 
+/// <summary>
+/// Represents an event handler that processes BiomechanicalAlertRaisedEvent instances in the monitoring domain. This handler is responsible for executing the necessary logic when a biomechanical alert is raised, such as logging the event details. It implements the IEventHandler interface, ensuring that it can be integrated into the application's event handling infrastructure.
+/// </summary>
+/// <param name="logger"></param>
 public class BiomechanicalAlertRaisedEventHandler(ILogger<BiomechanicalAlertRaisedEventHandler> logger)
     : IEventHandler<BiomechanicalAlertRaisedEvent>
 {

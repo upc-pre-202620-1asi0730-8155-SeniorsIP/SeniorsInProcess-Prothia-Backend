@@ -10,6 +10,12 @@ using Prothia.API.Shared.Domain.Repositories;
 
 namespace Prothia.API.Monitoring.Application.Internal.CommandServices;
 
+/// <summary>
+/// Represents a command service responsible for handling operations related to GaitSession entities in the monitoring domain. This service provides methods to record gait sessions, encapsulating the business logic required to manage gait session lifecycles. It coordinates with repositories and external services to ensure that gait sessions are processed correctly and consistently within the application.
+/// </summary>
+/// <param name="gaitSessionRepository"></param>
+/// <param name="externalPatientService"></param>
+/// <param name="unitOfWork"></param>
 public class GaitSessionCommandService(
     IGaitSessionRepository gaitSessionRepository,
     ExternalPatientService externalPatientService,
