@@ -17,4 +17,5 @@ public record CreateProsthesisCommand(
     WorkshopKLevel KLevel,
     string SocketType,
     string KneeType,
-    string FootType);
+    string FootType,
+    int? ClinicalProfessionalId = null);

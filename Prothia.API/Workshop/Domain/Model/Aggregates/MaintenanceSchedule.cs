@@ -21,6 +21,7 @@ public partial class MaintenanceSchedule : AggregateRoot
     public string TechnicianName { get; private set; }
     public MaintenanceStatus Status { get; private set; }
     public string Notes { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     protected MaintenanceSchedule()
     {
@@ -54,6 +55,7 @@ public partial class MaintenanceSchedule : AggregateRoot
         TechnicianName = command.TechnicianName.Trim();
         Status = command.Status;
         Notes = (command.Notes ?? string.Empty).Trim();
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
 
     public void Complete(string? notes)

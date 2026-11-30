@@ -9,4 +9,5 @@ public record CreateMaintenanceScheduleCommand(
     string InterventionType,
     string TechnicianName,
     MaintenanceStatus Status,
-    string Notes);
+    string Notes,
+    int? ClinicalProfessionalId = null);

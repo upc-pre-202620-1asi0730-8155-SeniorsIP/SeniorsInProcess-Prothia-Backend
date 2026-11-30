@@ -12,4 +12,5 @@ public record CreateMechanicalAlertCommand(
     string Component,
     string Description,
     MechanicalAlertSeverity Severity,
-    string OccurredAt);
+    string OccurredAt,
+    int? ClinicalProfessionalId = null);

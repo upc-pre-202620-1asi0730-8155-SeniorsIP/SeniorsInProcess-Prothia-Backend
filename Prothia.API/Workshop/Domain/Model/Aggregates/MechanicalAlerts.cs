@@ -23,6 +23,7 @@ public partial class MechanicalAlerts : AggregateRoot
     public MechanicalAlertSeverity Severity { get; private set; }
     public MechanicalAlertStatus Status { get; private set; }
     public string OccurredAt { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     public bool IsResolved => Status == MechanicalAlertStatus.Resolved;
 
@@ -69,6 +70,7 @@ public partial class MechanicalAlerts : AggregateRoot
         OccurredAt = string.IsNullOrWhiteSpace(command.OccurredAt)
             ? DateTimeOffset.UtcNow.ToString("O")
             : command.OccurredAt.Trim();
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
     
     public void Resolve()

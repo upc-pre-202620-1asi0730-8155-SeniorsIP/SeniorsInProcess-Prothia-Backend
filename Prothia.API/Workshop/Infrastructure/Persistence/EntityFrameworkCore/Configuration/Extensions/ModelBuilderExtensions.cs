@@ -34,6 +34,8 @@ public static class ModelBuilderExtensions
         builder.Entity<Prosthesis>().Property(p => p.SocketType).HasMaxLength(Prosthesis.ComponentTypeMaxLength).IsRequired();
         builder.Entity<Prosthesis>().Property(p => p.KneeType).HasMaxLength(Prosthesis.ComponentTypeMaxLength).IsRequired();
         builder.Entity<Prosthesis>().Property(p => p.FootType).HasMaxLength(Prosthesis.ComponentTypeMaxLength).IsRequired();
+        builder.Entity<Prosthesis>().Property(p => p.ClinicalProfessionalId).IsRequired(false);
+        builder.Entity<Prosthesis>().HasIndex(p => p.ClinicalProfessionalId);
 
         // MechanicalAlerts
         builder.Entity<MechanicalAlerts>().HasKey(a => a.Id);
@@ -56,7 +58,9 @@ public static class ModelBuilderExtensions
         builder.Entity<MechanicalAlerts>().Property(a => a.Severity).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Entity<MechanicalAlerts>().Property(a => a.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Entity<MechanicalAlerts>().Property(a => a.OccurredAt).HasMaxLength(MechanicalAlerts.OccurredAtMaxLength).IsRequired();
+        builder.Entity<MechanicalAlerts>().Property(a => a.ClinicalProfessionalId).IsRequired(false);
         builder.Entity<MechanicalAlerts>().HasIndex(a => new { a.ProsthesisId, a.Status });
+        builder.Entity<MechanicalAlerts>().HasIndex(a => a.ClinicalProfessionalId);
 
         // MaintenanceSchedules
         builder.Entity<MaintenanceSchedule>().HasKey(m => m.Id);
@@ -75,5 +79,7 @@ public static class ModelBuilderExtensions
         builder.Entity<MaintenanceSchedule>().Property(m => m.TechnicianName).HasMaxLength(MaintenanceSchedule.TechnicianNameMaxLength).IsRequired();
         builder.Entity<MaintenanceSchedule>().Property(m => m.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Entity<MaintenanceSchedule>().Property(m => m.Notes).HasMaxLength(MaintenanceSchedule.NotesMaxLength).IsRequired();
+        builder.Entity<MaintenanceSchedule>().Property(m => m.ClinicalProfessionalId).IsRequired(false);
+        builder.Entity<MaintenanceSchedule>().HasIndex(m => m.ClinicalProfessionalId);
     }
 }

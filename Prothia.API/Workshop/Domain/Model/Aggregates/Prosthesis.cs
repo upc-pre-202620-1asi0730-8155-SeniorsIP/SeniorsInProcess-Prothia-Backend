@@ -29,6 +29,7 @@ public partial class Prosthesis : AggregateRoot
     public string SocketType { get; private set; }
     public string KneeType { get; private set; }
     public string FootType { get; private set; }
+    public int? ClinicalProfessionalId { get; private set; }
 
     protected Prosthesis()
     {
@@ -78,6 +79,7 @@ public partial class Prosthesis : AggregateRoot
         SocketType = (command.SocketType ?? string.Empty).Trim();
         KneeType = (command.KneeType ?? string.Empty).Trim();
         FootType = (command.FootType ?? string.Empty).Trim();
+        ClinicalProfessionalId = command.ClinicalProfessionalId;
     }
 
     public void Associate(string? patientName, string? clinicName)
