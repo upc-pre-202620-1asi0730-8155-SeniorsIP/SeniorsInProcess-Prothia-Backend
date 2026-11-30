@@ -1,5 +1,9 @@
 ﻿namespace Prothia.API.Workshop.Domain.Model.ValueObjects;
 
+/// <summary>
+/// Represents a validated, uppercase serial number value object with a maximum length of 50 characters.
+/// </summary>
+
 public sealed record SerialNumber
 {
     public const int MaxLength = 50;
