@@ -5,23 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0]
 
 ### Added
-- Planned work to harden input validation, security boundaries, and persistence workflows.
-- Roadmap items for expanding domain capabilities and stabilizing shared infrastructure.
+- No new changes are currently recorded.
 
 ### Changed
-- Kept release tracking aligned with repository-wide documentation best practices.
+- No in-progress changes are currently recorded.
 
 ### Fixed
-- None recorded.
+- No in-progress fixes are currently recorded.
 
 ### Security
-- Security hardening and authentication work remain on the roadmap.
+- No in-progress security changes are currently recorded.
 
 ### Deprecated
-- No deprecated APIs or features are currently planned.
+- No APIs or features are currently planned for deprecation.
+
+## [1.3.0] - 2026-11-30
+
+### Added
+- Added release metadata for the 1.3.0 backend milestone.
+
+### Changed
+- Updated the `Prothia.API` project version to `1.3.0`.
+- Synchronized release documentation with the current project state.
+
+### Fixed
+- No functional bug fixes were recorded in this release.
+
+### Security
+- No security-specific changes were recorded in this release.
+
+### Deprecated
+- No APIs or features were deprecated in this release.
 
 ## [1.2.0] - 2026-11-29
 
