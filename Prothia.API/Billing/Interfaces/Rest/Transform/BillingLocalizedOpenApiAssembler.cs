@@ -5,6 +5,10 @@ using Microsoft.OpenApi;
 
 namespace Prothia.API.Billing.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to transform billing domain entities and operations into localized OpenAPI documentation for REST API endpoints.
+/// </summary>
+
 public static class BillingLocalizedOpenApiAssembler
 {
     private static readonly IReadOnlyDictionary<string, OperationDocumentation> Operations =

@@ -5,6 +5,10 @@ using Prothia.API.Shared.Infrastructure.Interfaces.AspNetCore.Configuration.Exte
 
 namespace Prothia.API.Billing.Interfaces.Rest.Transform;
 
+/// <summary>
+/// Provides methods to transform CreateElectronicInvoiceResource into CreateElectronicInvoiceCommand for processing in the billing domain.
+/// </summary>
+
 public static class CreateElectronicInvoiceCommandFromResourceAssembler
 {
     public static CreateElectronicInvoiceCommand ToCommandFromResource(CreateElectronicInvoiceResource resource) =>

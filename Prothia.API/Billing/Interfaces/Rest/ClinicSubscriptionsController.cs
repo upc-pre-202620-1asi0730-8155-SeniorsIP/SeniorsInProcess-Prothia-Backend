@@ -13,6 +13,15 @@ using Prothia.API.Shared.Resources.Errors;
 
 namespace Prothia.API.Billing.Interfaces.Rest;
 
+/// <summary>
+/// Controller for managing clinic subscriptions in the billing domain. Provides endpoints for creating, retrieving, and updating clinic subscriptions for authenticated ClinicalProfessional users.
+/// </summary>
+/// <param name="clinicSubscriptionCommandService"></param>
+/// <param name="clinicSubscriptionQueryService"></param>
+/// <param name="currentUser"></param>
+/// <param name="errorLocalizer"></param>
+/// <param name="problemDetailsFactory"></param>
+
 [ApiController]
 [Route("api/v1/[controller]")]
 [Authorize(Roles = nameof(ERole.ClinicalProfessional))]

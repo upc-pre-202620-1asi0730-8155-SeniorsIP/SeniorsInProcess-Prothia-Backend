@@ -13,6 +13,15 @@ using Prothia.API.Shared.Resources.Errors;
 
 namespace Prothia.API.Billing.Interfaces.Rest;
 
+/// <summary>
+/// Controller for managing electronic invoices in the billing domain. Provides endpoints for creating, retrieving, and listing electronic invoices for authenticated ClinicalProfessional users.
+/// </summary>
+/// <param name="electronicInvoiceCommandService"></param>
+/// <param name="electronicInvoiceQueryService"></param>
+/// <param name="currentUser"></param>
+/// <param name="errorLocalizer"></param>
+/// <param name="problemDetailsFactory"></param>
+
 [ApiController]
 [Route("api/v1/[controller]")]
 [Authorize(Roles = nameof(ERole.ClinicalProfessional))]
